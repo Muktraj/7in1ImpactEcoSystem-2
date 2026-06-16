@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Story - 7in1 Impact Ecosystem</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Innocent, Attractive, Effective Background for Blog Detail */
+        .blog-detail-bg {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body class="blog-detail-bg">
+    <!-- Static Background -->
+    <div
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);">
+    </div>
+    <div id="app" v-cloak>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg fixed-top custom-nav" :class="{'scrolled': isScrolled}">
+            <div class="container">
+                <a class="navbar-brand text-gradient" href="index.html">
+                    <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#featured">Featured</a></li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#marketplace">MarketPlace</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#ngo-finder">NGO Finder</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="#admin" @click.prevent="clickAdminLink">Admin</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle nav-hover" href="#" id="joinUsDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">JoinUs</a>
+                            <ul class="dropdown-menu custom-dropdown" aria-labelledby="joinUsDropdown">
+                                <li><a class="dropdown-item" href="https://forms.gle/7NYadWarP4W64kip8"
+                                        target="_blank"><i class="fa-solid fa-handshake"></i> VOLUNTEER</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/3xSx2DRRLrf7gck87 "
+                                        target="_blank"><i class="fa-solid fa-house-chimney-medical"></i> NGO</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/kdPxoanTKxRAXRpi9"
+                                        target="_blank"><i class="fa-solid fa-building"></i> CSR COMPANY</a></li>
+                            </ul>
+                        </li>
+                        <!-- User Dropdown Menu if Logged In, otherwise Login Button -->
+                        <li class="nav-item dropdown" v-if="isLoggedIn && currentUser">
+                            <button class="btn nav-login-btn dropdown-toggle nav-hover d-inline-flex align-items-center gap-2" id="userProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                <i class="fa-solid fa-user-circle"></i> <span class="navbar-profile-text">{{ currentUser.name }}</span>
+                                <span class="badge bg-white text-primary text-uppercase" style="font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;">{{ currentUser.role }}</span>
+                            </button>
+                            <ul class="dropdown-menu custom-dropdown dropdown-menu-end" aria-labelledby="userProfileDropdown">
+                                <li><a class="dropdown-item text-danger" href="#" @click.prevent="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" v-else>
+                            <button class="btn nav-login-btn nav-hover" @click="showAuth('login')">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> Login / Register
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Full Story Content -->
+        <section class="section-padding" style="margin-top: 120px;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <div class="blog-detail-content">
+                            <!-- Back button -->
+                            <a href="blog.html" class="text-decoration-none text-muted mb-4 d-inline-block">
+                                <i class="fa-solid fa-arrow-left me-2"></i> Back to Stories
+                            </a>
+
+                            <h1 class="display-4 fw-bold text-dark mb-4" style="line-height: 1.2;">इबादत मोहब्बत है या
+                                मोहब्बत इबादत है</h1>
+
+                            <div class="d-flex align-items-center mb-4 text-muted">
+                                <i class="fa-solid fa-calendar-days me-2"></i> May 8, 2026
+                                <span class="mx-3">|</span>
+                                <i class="fa-solid fa-user me-2"></i> By Aksha Shaikh
+                            </div>
+
+                            <img src="imag/Fullstory.jpeg" alt="Full Story Image" class="blog-detail-img">
+
+                            <div class="text-dark" style="font-size: 1.15rem; line-height: 1.8;">
+                                <p>
+                                    इबादत मोहब्बत है या मोहब्बत इबादत है — इसी खोज में दो रूहें, दो ना-मेहरम, अपनी-अपनी
+                                    शक्ल में निकलीं। एक फ़र्श पर, एक अर्श पर… मुकम्मल इश्क़ की दास्तां शायद कहीं लिखी जा
+                                    चुकी थी।
+                                    पर क्या मोहब्बत सिर्फ़ ख़यालों में मिलती है, या हक़ीक़त में भी? इसी दास्तां की तलाश
+                                    में दो नौजवान आपस में टकराए… और फिर जो होना था, वही हुआ।
+
+                                <p><b>लेकिन रुको… इतनी जल्दी नहीं। इस कहानी को शुरू से शुरू करते हैं।</b></p>
+
+                                </p>
+                                <p>
+                                    एक लड़का… जिसने महज़ 4 साल की उम्र में अपनी माँ का साया खो दिया। माँ के गुज़र जाने
+                                    के बाद हालात ऐसे बने कि उसके पिता ने भी उसे अपनाने से इंकार कर दिया। आगे की परवरिश
+                                    के लिए उसे गाँव में अपनी नानी के पास भेज दिया गया।
+                                </p>
+
+                                <p>
+                                    उम्र छोटी थी, मगर सज़ा बहुत बड़ी मिली। एक तरफ़ ग़म का सिला था… और दूसरी तरफ़ उसी दौर
+                                    में एक गुड़िया (छोटी बच्ची) का जन्म हुआ, जिसे खुशियों की तरह मनाया गया।
+
+                                    नासमझ उम्र में ही उसने समझने की कोशिश की—कि उसे ये सज़ा किस बात की मिल रही है।
+                                    लगभग 5 साल बाद शहर से ख़बर आई कि उसके पिता ने दूसरी शादी कर ली है। अब उसके दो छोटे
+                                    भाई भी हो चुके थे। उनकी देखभाल के लिए उसे गाँव से वापस बुला लिया गया।
+
+                                    फिर वही… छोटी सी उम्र और बड़ी ज़िम्मेदारियाँ।
+
+                                </p>
+                                <p>
+                                    छोटे भाइयों की गलती पर सज़ा उसे मिलती। जब भाई स्कूल जाते, तो उनके सुबह के नाश्ते के
+                                    लिए उसे सुबह 4 बजे उठाया जाता।
+                                    महज़ 25 किलोमीटर दूर साइकिल चलाकर कोयला लाने भेजा जाता, ताकि घर का चूल्हा जल सके।
+
+                                    इतनी कम उम्र में ही उस पर ज़िम्मेदारियों का बोझ डाल दिया गया।
+                                    वो खुद भी छोटे भाइयों के साथ पढ़ने जाता, लेकिन ये वो ज़माना था जहाँ सौतेली माँ का
+                                    ज़ुल्म आम बात थी।
+                                    वो हर दर्द चुपचाप सह जाता, क्योंकि पिता से शिकायत करने पर उसे गर्म लोहे के सलिये से
+                                    डराया जाता।
+
+                                    ज़िम्मेदारियों की इस दौड़ में एक ऐसा वक़्त भी आया, जब उसे पढ़ाई छोड़कर पैसे कमाने के
+                                    लिए कहा गया।
+
+                                </p>
+                                <div class="p-4 my-5"
+                                    style="background: rgba(0, 98, 230, 0.1); border-left: 5px solid var(--primary); border-radius: 10px;">
+                                    <h4 class="fst-italic m-0 text-dark" style="line-height: 1.6;">ये कहानी उस लड़के की
+                                        है जिसने बचपन से ही दर्द, ज़िम्मेदारियाँ और नाइंसाफ़ी झेली, लेकिन फिर भी ज़िंदगी
+                                        से हार नहीं मानी।
+                                        हालात ने उसे समय से पहले बड़ा बना दिया, मगर उसके दिल में मोहब्बत और उम्मीद
+                                        ज़िंदा रही।
+                                        शायद इसी दर्द और सफ़र के बीच उसे उस मोहब्बत की तलाश थी, जो इबादत बन सके।</h4>
+                                </div>
+                                <p>
+                                    उसकी उम्र सिर्फ़ 12 साल थी…
+                                    ये 90 के दशक का वो दौर था, जब उसने सिर्फ़ 7 चोपड़ी यानी (7 क्लास) तक पढ़ाई की है।
+                                    ख़याल आया—ख़ुदा कहाँ है, इतना दर्द किस लिए… क्या गुनाह है मेरा, यही कि मेरी सगी माँ
+                                    नहीं है इसलिए? देखो नादान दिल ख़ुदा से ख़ुदा की शिकायत कर रहा है।
+                                    एक लम्हा ठहर-सा गया—ख़ुदा तो मेरा भी है ना… सुना है ख़ुदा 70 माँओं से ज़्यादा
+                                    मोहब्बत करते हैं। दिल ने कहा—लाज़मी है, दर्द के बाद सुकून से नवाज़े।
+
+                                    देखो, ये वो ज़माना था—पिता से आँखें मिलाकर बात नहीं कर सकते थे, तो चुपचाप सौतेली माँ
+                                    का दर्द सहते रहे। वो सुबह के 4 बजे से 7 बजे तक ज़िम्मेदारियाँ निभाया करते। सौतेली
+                                    माँ को वो भी नहीं देखा गया—पिता जी से कहकर उन्होंने पान मसाला का गल्ला खुलवा दिया,
+                                    जहाँ ज़िम्मेदारी और काम दोनों बढ़ गए।
+
+                                </p>
+                                <p>
+                                    13 की उम्र में—4 बजे कोयला लाने से लेकर भाइयों को स्कूल भेजना, नौकरी करना और शाम को
+                                    गल्ला चलाने की ज़िम्मेदारी थी। इस ज़िंदगी से वो मायूस हो गए, और अब ये सब आदत बन चुकी
+                                    थी। उन्हें भी यही बात सताने लगी।
+                                    1 साल और बीत चुका था इस मायूसी भरी ज़िंदगी को जीते-जीते…
+
+                                    यूँ ही हर दफ़ा की तरह 4 बजे उठाया गया कोयले के लिए, लेकिन आज की सुबह कुछ ख़ास थी।
+                                    मौसम का मिज़ाज अलग था—खुशनुमा-सी सुबह लगने लगी… क्योंकि आज एक लड़की को देखकर दिल में
+                                    नरमी महसूस होने लगी।
+
+                                    फिर नसीब ने अपना रास्ता मोड़ लिया—ख़ुदा मेहरबान हुए उन पर। फिर यूँ हुआ कि वो तलाश
+                                    करने लगे—कौन है, क्या नाम है, और किसकी बेटी है। महज़ दो दिन की लगातार तलाश के बाद
+                                    पता चला कि ये कोयले वाले की बेटी है।
+
+                                </p>
+
+                                <p>
+                                    रुख थम-सा गया… शिकायत की, ख़ुद से कहा—छुपाकर के रखा था इनके माँ-बाप ने, अभी तक इनके
+                                    दीदार नहीं हुआ।
+                                    कहाँ से होता… कहाँ मैं और कहाँ वो—व्यापारी की बेटी। दिल को समझाया—मैं कहाँ 15 साल
+                                    का, और वो 10 साल की छोटी बच्ची…
+
+
+                                </p>
+
+                                <p>
+                                    अब ये लड़की उनके लिए खुशनुमा-सा एहसास बन गई…
+                                    25 km दूर कोयला तो लाते थे, पर उनका दीदार करते हुए आते थे। इस एकतरफ़ा मोहब्बत कब
+                                    दोतरफ़ा हो गई, पता ही नहीं चला। डर लगता था उन्हें अपने नसीब पर—कहीं इन्हें भी खो न
+                                    दूँ… फिर भी आज़माई अपनी नसीब।
+
+                                    अब दो ना-मेहरम की उम्र बढ़ रही थी—लड़के की उम्र 16 हो चुकी थी और लड़की 11 की। ये वो
+                                    ज़माना था जहाँ 11 साल की लड़की की उम्र में ही उसकी शादी कर दी जाती थी, और ये वो दौर
+                                    था जहाँ मोहब्बत का ज़िक्र करने पर जान से मार दिया जाता था। बस ये सब सिर्फ़ दो शख़्स
+                                    के बीच की बातें बनकर रह गईं।
+
+                                </p>
+
+
+                                <p>और फिर दो ना-मेहरम ने इस मोहब्बत को ख़त्म करने का फ़ैसला किया। ये दोनों अच्छे से
+                                    जानते थे कि ये बहुत मुश्किल है, लेकिन ख़ुदा का लिखा हुआ कैसे बदल सकते हैं…
+
+                                    फिर लड़के ने ख़ुदा की बारगाह में अर्ज़ किया—फिर से किस बात की सज़ा मिली? क्या गुनाह
+                                    है मेरा? इस सवाल का जवाब ना मिल सका… और इस मोहब्बत को यहीं दफ़न करने का फ़ैसला कर
+                                    लिया।
+                                    यही लम्हा… यहीं थम-सा गया।
+                                </p>
+                                <p>
+
+                                    फिर वही ज़िम्मेदारियाँ निभाने के लिए मजबूर किया गया, और लड़की का ख़याल भी दिल और
+                                    दिमाग़ से निकल ना पाया। दोनों को बिछड़े 1 साल हो चुका था।
+
+                                    फिर घर का बड़ा भाई होने के नाते, छोटे भाई और पिता जी की ज़िम्मेदारी उठाने लगा। सब
+                                    कुछ खो गया—ऐसा लगने लगा, जीने की कोई उम्मीद नहीं थी। बहुत कोशिश की खुद को ख़त्म कर
+                                    दूँ… पर कहीं न कहीं उम्मीद थी कि कुछ तो लिखा होगा तक़दीर में।
+
+                                </p>
+
+                                <p>
+                                    बस इस तरह वक़्त बीत गया… सब कुछ सामान्य हो गया।
+                                    सौतेली माँ ने एक रिश्ता देखकर निकाह करने का फ़ैसला किया… रूह कांप उठी—उनके सिवा किसी
+                                    को देखना भी गवारा नहीं था। निकाह कैसे करूँगा—यही सोच खाए जा रही थी ख़याल भी उनका, और
+                                    ज़िक्र भी उनका…
+                                    अभी सौतेली माँ ने ज़बरदस्ती रिश्ता फ़िक्स कर दिया। होना क्या था—मेरा दिल गवारा न था।
+                                    मैंने निकाह से पहले उस लड़की को देखना भी चाहा, पर हिम्मत भी नहीं थी।
+                                    लेकिन इस दिल में ईमान क़ायम था कि जो नसीब में है, वो होकर रहेगा। और लड़के ने निकाह
+                                    को क़बूल किया…
+
+                                </p>
+
+                                <p>
+                                    और दूसरी तरफ़, लड़की ने भी “क़बूल है” कहकर अपने नसीब को क़बूल किया। और निकाह के
+                                    फ़ौरन
+                                    बाद, जब लड़के ने लड़की को निकाह की मुबारकबाद दी और पहली दफ़ा अपनी मोहतरमा को देखा,
+                                    तो पता चला कि ये कोई और नहीं—वही व्यापारी की बेटी है, जिससे बिछड़े दो साल हो चुके
+                                    थे।
+                                    मुकम्मल यक़ीन हो गया—नसीब फ़र्श पे नहीं, अर्श पे लिखा जाता है। ख़ुदा को शुक्रिया
+                                    कहने के
+                                    लिए ख़ुदा की बारगाह में शुक्राना नमाज़ अदा की गई।
+                                    और बेशक, ख़ुदा आज़माइश के बाद सुकून से नवाज़ता है।
+                                    लड़के ने अपनी इबादत और दुआओं से मोहब्बत को हासिल किया। कहा था ना—दास्तान-ए-इश्क़
+                                    फ़र्श
+                                    पे नहीं, अर्श पे लिखी जाती है… और बेशक, ख़ुदा तकलीफ़ के बाद सुकून से नवाज़ता है।
+
+                                </p>
+                                <p>
+                                    और ये कोई और नहीं… मेरे दादा और दादी जी हैं। ये एक रियल लाइफ़ स्टोरी है।
+                                    हमें इस दास्तान से यही सीख मिलती है—इबादत मोहब्बत है या मोहब्बत इबादत…इससे यही सीख
+                                    हमको मिलती है—इबादत से हर दुआ क़बूल होती है। ख़ुदा और ख़ुदा के फ़ैसलों पर ईमान
+                                    मुकम्मल करो, और यक़ीन रखो—ख़ुदा बेहतर से बेहतरीन अता करते हैं। ये ज़िंदगी कई लम्हों
+                                    का सफ़र है, और ज़िंदगी का सफ़र तो अब शुरू हुआ, जहाँ दादी जी 12 की थीं और दादा जी की
+                                    उम्र 17 की। और फिर उन्होंने सीखा कि ज़िंदगी गुज़ारी नहीं, जिया जाता है।
+
+                                    और दादा जी ने कभी खुद के लिए जिया ही नहीं—शायद ज़िम्मेदारियों ने उन्हें मौका भी नहीं
+                                    दिया। यक़ीन मानो, सफ़र खूबसूरत तब होता है जब हमसफ़र नेक हो। इस खुशनुमा ज़िंदगी को
+                                    दादा जी और दादी जी ने निकाह के मुकम्मल 20 साल बाद, दादा जी अपने बच्चों का करियर
+                                    बनाने के लिए इंडिया से 7 समंदर पार सऊदी अरब कमाने चले गए, और दादी जी ने इंडिया में
+                                    रहकर बच्चों की परवरिश की।
+
+                                </p>
+
+                                <p>
+                                    और दादा जी सऊदी से ख़त लिखा करते थे दादी जी के लिए… और वक़्त ने रफ़्तार पकड़ ली। 25
+                                    साल बाद, जब दादा जी सऊदी अरब से इंडिया आए, तब दादी जी के साथ परिवार में वक़्त बिताने
+                                    लगे। दुख तो था—25 साल बातचीत के लिए ख़त लिखने से लेकर टेलीफोन तक का सफ़र गुज़रा, पर
+                                    ये लम्हा कितना खूबसूरत था।
+
+                                    इस तरह वक़्त बीतता गया—दादी जी की उम्र 54 और दादा जी की उम्र 59 हो चुकी थी। सुना है
+                                    उम्र ढलते-ढलते खूबसूरती भी ढल जाती है—क्या सच है, ये पता चलता है वक़्त के साथ। और
+                                    वक़्त गुज़रते-गुज़रते दादी जी को जिस्मानी तकलीफ़ होने लगी, और ज़िंदगी ने फिर से रुख
+                                    मोड़ लिया।
+
+                                    महज़ 54 साल की उम्र में दादी जी का हार्ट ट्रांसप्लांट कराया गया। दादा जी को डर था कि
+                                    कहीं उन्हें इस सर्जरी में खो न दूँ… ख़ुदा का शुक्र है कि सर्जरी सफल रही। कहते
+                                    हैं—इंसान अपनी बनाई हुई चीज़ों पर गुरूर करता है, लेकिन वक़्त आने पर सबको ख़ुदा की
+                                    तरफ़ ही जाना होता है।
+
+                                </p>
+
+
+                                <p>
+                                    6 महीने बाद दादी जी की कंडीशन बिगड़ने लगी, और दादा जी को किसी ने कहा—दवा के साथ दुआ
+                                    भी ज़रूरी है। आपको बता दूँ, मेरे दादा जी 5 वक्त के नमाज़ी हैं, और हर नमाज़ के बाद
+                                    तिलावत किया करते हैं।
+
+                                    और एक वक़्त ऐसा आया कि अचानक दादी जी की तबीयत खराब होने लगी। फ़ौरन दादा जी ने
+                                    कहा—मैं अभी मस्जिद जाकर पानी फूंकवाकर लाता हूँ। उन्होंने दादी जी को हौसला देकर
+                                    मस्जिद की तरफ़ कदम बढ़ाए, और ख़ुदा की बारगाह में अपने हमसफ़र की ज़िंदगी के लिए दुआ
+                                    करते रहे… शायद बहुत देर हो चुकी थी… और ये वो वक़्त था…
+                                    21 रमज़ान, 4/5/2020, 11:45 मिनट और 67 सेकंड का वो लम्हा है… जहाँ दादी जी के जिस्म से
+                                    रूह निकल गई, और वो ये दुनिया छोड़कर जा चुकी थीं। और इस बात से दादा जी भी बेख़बर थे।
+                                    वो घर की तरफ़ लौटे, तो उन्होंने ग़मगीन माहौल देखा… और वो वक़्त था, जहाँ मैंने अपने
+                                    पापा, बड़े पापा, भाई और दादा जी को रोते देखा—शायद मैंने ऐसा कभी नहीं देखा था, और कभी
+                                    देखना भी नहीं चाहूँगी।
+
+                                    और आज भी दादा जी दादी जी से नाराज़ हैं… क्योंकि उन्हें लगता है कि वो उन्हें अलविदा
+                                    कहे बिना ही दुनिया से चली गईं।
+
+                                </p>
+
+                                <p>
+                                    और जब बात दादी जी को दफ़नाने की आई, तो उस अज़ीज़ मर्द की ताकत भी नज़र नहीं आ रही थी।
+                                    जब दादी जी को दफ़नाया गया, तो दादा जी ने भी गुज़ारिश की—कि मुझे भी ज़िंदा दफ़ना दिया
+                                    जाए… लेकिन ये कहाँ मुमकिन है।
+
+                                    आज भी दादा जी दादी जी की क़ब्र पर फूलों से क़ब्र सजाते हैं, कई घंटों तक क़ब्र के पास
+                                    बैठकर तिलावत करते हैं… क्योंकि उन्हें यक़ीन है कि ख़ुदा उनसे फिर एक बार मिलवाएंगे। ।
+                                    अर्श पर अभी वो अपना सारा वक़्त इबादत में गुज़ारते हैं, और दादी जी के गुनाहों की
+                                    माफ़ी के लिए ख़ुदा से दुआ करते हैं।
+
+                                    हर जुमेरात उनके नाम का फ़ातिहा और सिन्नी बँटवाते हैं।
+                                    मुझे नहीं पता मोहब्बत क्या है, कैसे होती है… लेकिन जब दादा जी से उनकी ये दास्तान
+                                    सुनी, तो यक़ीन आया—इसे ही कहते हैं मोहब्बत।
+
+                                    हमने इस कहानी से यही सीखा—ख़ुदा के फ़ैसलों पर यक़ीन रखो, इबादत से ही हर दुआ मुकम्मल
+                                    होती है… और यक़ीन रखो—इबादत ही मोहब्बत है, और मोहब्बत ही इबादत है… 💫
+
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer snippet -->
+        <footer class="footer-section py-4 text-center mt-5">
+            <div class="container">
+                <p class="mb-0 text-muted">&copy; 2026 7in1 Impact Ecosystem. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- Auth Modal -->
+        <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4 pt-0">
+                        <!-- Tabs -->
+                        <div class="auth-tabs-nav">
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'login' }" @click="authMode = 'login'; authError = ''">
+                                Login
+                            </div>
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'register' }" @click="authMode = 'register'; authError = ''">
+                                Sign Up
+                            </div>
+                        </div>
+
+                        <!-- Alert Message -->
+                        <div v-if="authError" class="alert alert-danger d-flex align-items-center gap-2 border-0 py-2 px-3 mb-4 rounded-3" style="background: rgba(220, 53, 69, 0.1); color: #dc3545; font-size: 0.9rem;">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div>{{ authError }}</div>
+                        </div>
+
+                        <!-- LOGIN FORM -->
+                        <form v-if="authMode === 'login'" @submit.prevent="submitLogin">
+                            <div class="auth-form-group">
+                                <input type="email" v-model="loginForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="loginForm.password" class="auth-form-input" placeholder="Password" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+                            
+                            <div class="mb-4 bg-light p-2 rounded-3 text-center border">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;"><b>Default Test Logins (Password: password123):</b></small>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-1">
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='volunteer@7in1.org'; loginForm.password='password123'">Volunteer</span>
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='ngo@7in1.org'; loginForm.password='password123'">NGO</span>
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='csr@7in1.org'; loginForm.password='password123'">Company</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Sign In <i class="fa-solid fa-right-to-bracket ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Don't have an account? <a href="#" @click.prevent="authMode = 'register'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign Up</a>
+                            </p>
+                        </form>
+
+                        <!-- REGISTER FORM -->
+                        <form v-else @submit.prevent="submitRegister">
+                            <!-- Role Picker -->
+                            <label class="form-label text-dark fw-bold mb-2">Select Your Role</label>
+                            <div class="role-selector">
+                                <div class="role-option" :class="{ active: registerForm.role === 'volunteer' }" @click="setRole('volunteer')">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>Volunteer</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'ngo' }" @click="setRole('ngo')">
+                                    <i class="fa-solid fa-house-chimney-medical"></i>
+                                    <span>NGO</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'company' }" @click="setRole('company')">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Company</span>
+                                </div>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.name" class="auth-form-input" placeholder="Name / Organization Name" required>
+                                <i class="fa-solid fa-user input-icon"></i>
+                            </div>
+                            
+                            <div class="auth-form-group">
+                                <input type="email" v-model="registerForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="registerForm.password" class="auth-form-input" placeholder="Password (Min. 6 chars)" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+
+                            <!-- Dynamic Field based on Role -->
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.extraField" class="auth-form-input" :placeholder="extraFieldPlaceholderMap[registerForm.role]" required>
+                                <i class="fa-solid fa-circle-info input-icon"></i>
+                                <small class="text-muted d-block mt-1 ps-2" style="font-size: 0.78rem;">{{ extraFieldLabelMap[registerForm.role] }}</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Create Account <i class="fa-solid fa-user-plus ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Already have an account? <a href="#" @click.prevent="authMode = 'login'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign In</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile/Dashboard Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content custom-modal-content" v-if="currentUser">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="profileModalLabel">
+                            <i class="fa-solid fa-circle-user me-2"></i> Dashboard
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Header Card -->
+                        <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4 p-3 rounded-4" style="background: rgba(0, 98, 230, 0.05); border: 1px solid rgba(0, 98, 230, 0.1);">
+                            <div class="d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                <i class="fa-solid fa-user-check fs-2 text-primary"></i>
+                            </div>
+                            <div class="text-center text-sm-start">
+                                <h4 class="fw-bold m-0 text-dark">{{ currentUser.name }}</h4>
+                                <p class="text-muted m-0" style="font-size: 0.95rem;">{{ currentUser.email }}</p>
+                                <span class="badge bg-primary mt-2 text-capitalize px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.75rem;">
+                                    Role: {{ currentUser.role }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Custom Stats Row based on Role -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat1?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat1?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat2?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat2?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat3?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat3?.label }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extra Detail Info -->
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold mb-1">
+                                {{ currentUser.role === 'volunteer' ? 'Skills & Interests' : (currentUser.role === 'ngo' ? 'Registration Code' : 'Corporate Identity') }}
+                            </label>
+                            <div class="bg-white border rounded-3 p-3 text-dark fw-semibold shadow-sm">
+                                <i class="fa-solid fa-circle-info text-primary me-2"></i> {{ currentUser.extraField }}
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Campaign Lists -->
+                        <div>
+                            <h5 class="fw-bold text-dark mb-3">
+                                <i class="fa-solid fa-list-check me-2 text-primary"></i> {{ getUserStats().listTitle }}
+                            </h5>
+                            <div class="dashboard-list-item d-flex justify-content-between align-items-center" v-for="(item, idx) in getUserStats().listItems" :key="idx">
+                                <div>
+                                    <h6 class="fw-bold m-0 text-dark" style="font-size: 0.95rem;">{{ item.title }}</h6>
+                                    <small class="text-muted">{{ item.desc }}</small>
+                                </div>
+                                <span class="badge" :class="{
+                                    'bg-success-subtle text-success': item.status === 'Approved' || item.status === 'Completed' || item.status === 'Live' || item.status === 'Approved & Funded',
+                                    'bg-warning-subtle text-warning': item.status === 'Pending Approval' || item.status === 'Upcoming' || item.status === 'In Progress'
+                                }" style="font-size: 0.75rem; padding: 6px 12px; border-radius: 20px;">
+                                    {{ item.status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close</button>
+                            <button class="btn btn-glow rounded-pill px-4 py-2 ms-auto" @click="logout">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Modal -->
+        <div class="modal fade" id="adminDashboardModal" tabindex="-1" aria-labelledby="adminDashboardModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="adminDashboardModalLabel">
+                            <i class="fa-solid fa-chart-line me-2"></i> Admin Control Panel
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Admin Quick Stats -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-primary">{{ getAdminStats().volunteers }}</div>
+                                    <div class="stat-lbl">Registered Volunteers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-success">{{ getAdminStats().ngos }}</div>
+                                    <div class="stat-lbl">Registered NGOs</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-warning">{{ getAdminStats().companies }}</div>
+                                    <div class="stat-lbl">CSR Companies</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card" style="background: rgba(0, 98, 230, 0.1); border-color: rgba(0, 98, 230, 0.25);">
+                                    <div class="stat-val text-gradient">{{ getAdminStats().total }}</div>
+                                    <div class="stat-lbl">Total Registered Users</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Header & Actions -->
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-3">
+                            <h5 class="fw-bold text-dark mb-0">
+                                <i class="fa-solid fa-users me-2 text-primary"></i> Registered Stakeholders List
+                            </h5>
+                            <button class="btn btn-export-excel rounded-pill px-4 py-2" @click="downloadRegisteredUsersExcel">
+                                <i class="fa-solid fa-file-excel me-2"></i> Download Registered Data (Excel)
+                            </button>
+                        </div>
+
+                        <!-- Users Details Table -->
+                        <div class="admin-table-container table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Registration Details (Skills / Reg No. / Company)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(u, index) in getAllRegisteredUsers()" :key="index">
+                                        <td>{{ index + 1 }}</td>
+                                        
+                                        <!-- View Mode -->
+                                        <template v-if="editingUserEmail !== u.email">
+                                            <td><strong>{{ u.name }}</strong></td>
+                                            <td>{{ u.email }}</td>
+                                            <td>
+                                                <span class="badge text-capitalize" :class="{
+                                                    'bg-info-subtle text-info': u.role === 'volunteer',
+                                                    'bg-success-subtle text-success': u.role === 'ngo',
+                                                    'bg-warning-subtle text-warning': u.role === 'company'
+                                                }" style="font-size: 0.8rem; padding: 6px 12px; border-radius: 12px;">{{ u.role }}</span>
+                                            </td>
+                                            <td>{{ u.extraField }}</td>
+                                            <td>
+                                                <div class="admin-table-actions">
+                                                    <button class="btn btn-outline-primary btn-sm" @click="editUser(u)">
+                                                        <i class="fa-solid fa-pen"></i> Edit
+                                                    </button>
+                                                    <button class="btn btn-outline-danger btn-sm" @click="deleteUser(u)">
+                                                        <i class="fa-solid fa-trash"></i> Delete
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </template>
+
+                                        <!-- Edit Mode -->
+                                        <template v-else>
+                                            <td>
+                                                <input type="text" v-model="editingUserData.name" class="form-control form-control-sm" required>
+                                            </td>
+                                            <td>
+                                                <input type="email" v-model="editingUserData.email" class="form-control form-control-sm" required>
+                                            </td>
+                                            <td>
+                                                <select v-model="editingUserData.role" class="form-select form-select-sm" required>
+                                                    <option value="volunteer">Volunteer</option>
+                                                    <option value="ngo">NGO</option>
+                                                    <option value="company">Company</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input type="text" v-model="editingUserData.extraField" class="form-control form-control-sm" :placeholder="extraFieldPlaceholderMap[editingUserData.role]" required>
+                                            </td>
+                                            <td>
+                                                <div class="admin-table-actions">
+                                                    <button class="btn btn-success btn-sm" @click="saveUserEdit()">
+                                                        <i class="fa-solid fa-check"></i> Save
+                                                    </button>
+                                                    <button class="btn btn-secondary btn-sm" @click="cancelUserEdit()">
+                                                        <i class="fa-solid fa-xmark"></i> Cancel
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                    <tr v-if="getAllRegisteredUsers().length === 0">
+                                        <td colspan="6" class="text-center text-muted py-4">No registered users found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions justify-content-end">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" v-if="showToast">
+            <div class="custom-toast animate-fade-in-up">
+                <i class="fa-solid" :class="toastIcon" style="color: var(--secondary); font-size: 1.3rem;"></i>
+                <span class="fw-bold">{{ toastMessage }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>

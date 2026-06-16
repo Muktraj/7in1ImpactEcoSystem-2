@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs - 7in1 Impact Ecosystem</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Static Background -->
+    <div
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #f5f7fa, #c3cfe2);">
+    </div>
+    <div id="app" v-cloak>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg fixed-top custom-nav" :class="{'scrolled': isScrolled}">
+            <div class="container">
+                <a class="navbar-brand text-gradient" href="index.html">
+                    <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#featured">Featured</a></li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#marketplace">MarketPlace</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#ngo-finder">NGO Finder</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="#admin" @click.prevent="clickAdminLink">Admin</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle nav-hover" href="#" id="joinUsDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">JoinUs</a>
+                            <ul class="dropdown-menu custom-dropdown" aria-labelledby="joinUsDropdown">
+                                <li><a class="dropdown-item" href="https://forms.gle/7NYadWarP4W64kip8"
+                                        target="_blank"><i class="fa-solid fa-handshake"></i> VOLUNTEER</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/3xSx2DRRLrf7gck87 "
+                                        target="_blank"><i class="fa-solid fa-house-chimney-medical"></i> NGO</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/kdPxoanTKxRAXRpi9"
+                                        target="_blank"><i class="fa-solid fa-building"></i> CSR COMPANY</a></li>
+                            </ul>
+                        </li>
+                        <!-- User Dropdown Menu if Logged In, otherwise Login Button -->
+                        <li class="nav-item dropdown" v-if="isLoggedIn && currentUser">
+                            <button class="btn nav-login-btn dropdown-toggle nav-hover d-inline-flex align-items-center gap-2" id="userProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                <i class="fa-solid fa-user-circle"></i> <span class="navbar-profile-text">{{ currentUser.name }}</span>
+                                <span class="badge bg-white text-primary text-uppercase" style="font-size: 0.65rem; padding: 2px 6px; border-radius: 4px;">{{ currentUser.role }}</span>
+                            </button>
+                            <ul class="dropdown-menu custom-dropdown dropdown-menu-end" aria-labelledby="userProfileDropdown">
+                                <li><a class="dropdown-item text-danger" href="#" @click.prevent="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" v-else>
+                            <button class="btn nav-login-btn nav-hover" @click="showAuth('login')">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> Login / Register
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Blogs Heading -->
+        <section class="section-padding" style="margin-top: 120px;">
+            <div class="container">
+                <div class="text-center mb-5 section-title-wrapper">
+                    <h2 class="section-title text-dark display-4 fw-bold">Story Corner</h2>
+                    <div class="title-underline"></div>
+                    <p class="lead text-dark mt-3">Discover stories of impact, change, and community.</p>
+                </div>
+
+                <!-- Blog List -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="blog-card d-flex flex-column flex-md-row">
+                            <!-- Left Side: Content -->
+                            <div class="col-md-5 p-4 p-md-5 d-flex flex-column justify-content-center">
+                                <h3 class="fw-bold text-dark mb-3">एक दास्तान...</h3>
+                                <p class="text-dark mb-4" style="font-size: 1.1rem; line-height: 1.6;">
+                                    न माँ का साया, न पिता का सहारा... जिम्मेदारियों के बोझ तले दबा एक मासूम बचपन, जो
+                                    मोहब्बत को ख्बाब नहीं, अपनी तक़दीर समझ बैठा।
+                                </p>
+                                <p class="text-dark mb-4" style="font-size: 1.1rem; line-height: 1.6;">
+                                    वक़्त की मार, तन्हाइयों का सफ़र, खोयी हुई मोहब्बत और फिर खुदा पर यकीन... इबादत से की
+                                    गई दुआ और मुकम्मल हुई एक दास्तान।
+                                </p>
+
+                                <div>
+                                    <a href="blog-detail.html"
+                                        class="btn btn-glow rounded-pill px-4 py-2 text-white text-decoration-none">Read
+                                        More <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                            <!-- Right Side: Image -->
+                            <div class="col-md-7">
+                                <div class="blog-img-wrapper h-100">
+                                    <img src="imag/summaryimage.jpeg" alt="Blog Image" class="blog-img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="blog-card d-flex flex-column flex-md-row">
+                            <!-- Left Side: Content -->
+                            <div class="col-md-5 p-4 p-md-5 d-flex flex-column justify-content-center">
+                                <h3 class="fw-bold text-dark mb-3">A Spark of Hope: The Story Behind Our Handcrafted
+                                    Diyas</h3>
+                                <p class="text-dark mb-4" style="font-size: 1.1rem; line-height: 1.6;">
+                                    Every festival brings light, but for visually impaired artisans, crafting diyas
+                                    brings a different kind of illumination—hope and self-reliance. Learn about the
+                                    intricate process of making these beautiful clay lamps and the incredible people
+                                    behind them.
+                                </p>
+                                <div>
+                                    <a href="blog-detail.html"
+                                        class="btn btn-glow rounded-pill px-4 py-2 text-white text-decoration-none">Read
+                                        More <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                            <!-- Right Side: Image -->
+                            <div class="col-md-7">
+                                <div class="blog-img-wrapper h-100">
+                                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
+                                        alt="Blog Image" class="blog-img">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer snippet -->
+        <footer class="footer-section py-4 text-center">
+            <div class="container">
+                <p class="mb-0 text-muted">&copy; 2026 7in1 Impact Ecosystem. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- Auth Modal -->
+        <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4 pt-0">
+                        <!-- Tabs -->
+                        <div class="auth-tabs-nav">
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'login' }" @click="authMode = 'login'; authError = ''">
+                                Login
+                            </div>
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'register' }" @click="authMode = 'register'; authError = ''">
+                                Sign Up
+                            </div>
+                        </div>
+
+                        <!-- Alert Message -->
+                        <div v-if="authError" class="alert alert-danger d-flex align-items-center gap-2 border-0 py-2 px-3 mb-4 rounded-3" style="background: rgba(220, 53, 69, 0.1); color: #dc3545; font-size: 0.9rem;">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div>{{ authError }}</div>
+                        </div>
+
+                        <!-- LOGIN FORM -->
+                        <form v-if="authMode === 'login'" @submit.prevent="submitLogin">
+                            <div class="auth-form-group">
+                                <input type="email" v-model="loginForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="loginForm.password" class="auth-form-input" placeholder="Password" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+                            
+                            <div class="mb-4 bg-light p-2 rounded-3 text-center border">
+                                <small class="text-muted d-block" style="font-size: 0.75rem;"><b>Default Test Logins (Password: password123):</b></small>
+                                <div class="d-flex flex-wrap gap-1 justify-content-center mt-1">
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='volunteer@7in1.org'; loginForm.password='password123'">Volunteer</span>
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='ngo@7in1.org'; loginForm.password='password123'">NGO</span>
+                                    <span class="badge bg-secondary cursor-pointer" @click="loginForm.email='csr@7in1.org'; loginForm.password='password123'">Company</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Sign In <i class="fa-solid fa-right-to-bracket ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Don't have an account? <a href="#" @click.prevent="authMode = 'register'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign Up</a>
+                            </p>
+                        </form>
+
+                        <!-- REGISTER FORM -->
+                        <form v-else @submit.prevent="submitRegister">
+                            <!-- Role Picker -->
+                            <label class="form-label text-dark fw-bold mb-2">Select Your Role</label>
+                            <div class="role-selector">
+                                <div class="role-option" :class="{ active: registerForm.role === 'volunteer' }" @click="setRole('volunteer')">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>Volunteer</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'ngo' }" @click="setRole('ngo')">
+                                    <i class="fa-solid fa-house-chimney-medical"></i>
+                                    <span>NGO</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'company' }" @click="setRole('company')">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Company</span>
+                                </div>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.name" class="auth-form-input" placeholder="Name / Organization Name" required>
+                                <i class="fa-solid fa-user input-icon"></i>
+                            </div>
+                            
+                            <div class="auth-form-group">
+                                <input type="email" v-model="registerForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="registerForm.password" class="auth-form-input" placeholder="Password (Min. 6 chars)" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+
+                            <!-- Dynamic Field based on Role -->
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.extraField" class="auth-form-input" :placeholder="extraFieldPlaceholderMap[registerForm.role]" required>
+                                <i class="fa-solid fa-circle-info input-icon"></i>
+                                <small class="text-muted d-block mt-1 ps-2" style="font-size: 0.78rem;">{{ extraFieldLabelMap[registerForm.role] }}</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Create Account <i class="fa-solid fa-user-plus ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Already have an account? <a href="#" @click.prevent="authMode = 'login'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign In</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile/Dashboard Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content custom-modal-content" v-if="currentUser">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="profileModalLabel">
+                            <i class="fa-solid fa-circle-user me-2"></i> Dashboard
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Header Card -->
+                        <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4 p-3 rounded-4" style="background: rgba(0, 98, 230, 0.05); border: 1px solid rgba(0, 98, 230, 0.1);">
+                            <div class="d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                <i class="fa-solid fa-user-check fs-2 text-primary"></i>
+                            </div>
+                            <div class="text-center text-sm-start">
+                                <h4 class="fw-bold m-0 text-dark">{{ currentUser.name }}</h4>
+                                <p class="text-muted m-0" style="font-size: 0.95rem;">{{ currentUser.email }}</p>
+                                <span class="badge bg-primary mt-2 text-capitalize px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.75rem;">
+                                    Role: {{ currentUser.role }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Custom Stats Row based on Role -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat1?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat1?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat2?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat2?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat3?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat3?.label }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extra Detail Info -->
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold mb-1">
+                                {{ currentUser.role === 'volunteer' ? 'Skills & Interests' : (currentUser.role === 'ngo' ? 'Registration Code' : 'Corporate Identity') }}
+                            </label>
+                            <div class="bg-white border rounded-3 p-3 text-dark fw-semibold shadow-sm">
+                                <i class="fa-solid fa-circle-info text-primary me-2"></i> {{ currentUser.extraField }}
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Campaign Lists -->
+                        <div>
+                            <h5 class="fw-bold text-dark mb-3">
+                                <i class="fa-solid fa-list-check me-2 text-primary"></i> {{ getUserStats().listTitle }}
+                            </h5>
+                            <div class="dashboard-list-item d-flex justify-content-between align-items-center" v-for="(item, idx) in getUserStats().listItems" :key="idx">
+                                <div>
+                                    <h6 class="fw-bold m-0 text-dark" style="font-size: 0.95rem;">{{ item.title }}</h6>
+                                    <small class="text-muted">{{ item.desc }}</small>
+                                </div>
+                                <span class="badge" :class="{
+                                    'bg-success-subtle text-success': item.status === 'Approved' || item.status === 'Completed' || item.status === 'Live' || item.status === 'Approved & Funded',
+                                    'bg-warning-subtle text-warning': item.status === 'Pending Approval' || item.status === 'Upcoming' || item.status === 'In Progress'
+                                }" style="font-size: 0.75rem; padding: 6px 12px; border-radius: 20px;">
+                                    {{ item.status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close</button>
+                            <button class="btn btn-glow rounded-pill px-4 py-2 ms-auto" @click="logout">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Modal -->
+        <div class="modal fade" id="adminDashboardModal" tabindex="-1" aria-labelledby="adminDashboardModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="adminDashboardModalLabel">
+                            <i class="fa-solid fa-chart-line me-2"></i> Admin Control Panel
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Admin Quick Stats -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-primary">{{ getAdminStats().volunteers }}</div>
+                                    <div class="stat-lbl">Registered Volunteers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-success">{{ getAdminStats().ngos }}</div>
+                                    <div class="stat-lbl">Registered NGOs</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-val text-warning">{{ getAdminStats().companies }}</div>
+                                    <div class="stat-lbl">CSR Companies</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card" style="background: rgba(0, 98, 230, 0.1); border-color: rgba(0, 98, 230, 0.25);">
+                                    <div class="stat-val text-gradient">{{ getAdminStats().total }}</div>
+                                    <div class="stat-lbl">Total Registered Users</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Header & Actions -->
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-3">
+                            <h5 class="fw-bold text-dark mb-0">
+                                <i class="fa-solid fa-users me-2 text-primary"></i> Registered Stakeholders List
+                            </h5>
+                            <button class="btn btn-export-excel rounded-pill px-4 py-2" @click="downloadRegisteredUsersExcel">
+                                <i class="fa-solid fa-file-excel me-2"></i> Download Registered Data (Excel)
+                            </button>
+                        </div>
+
+                        <!-- Users Details Table -->
+                        <div class="admin-table-container table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Registration Details (Skills / Reg No. / Company)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(u, index) in getAllRegisteredUsers()" :key="index">
+                                        <td>{{ index + 1 }}</td>
+                                        
+                                        <!-- View Mode -->
+                                        <template v-if="editingUserEmail !== u.email">
+                                            <td><strong>{{ u.name }}</strong></td>
+                                            <td>{{ u.email }}</td>
+                                            <td>
+                                                <span class="badge text-capitalize" :class="{
+                                                    'bg-info-subtle text-info': u.role === 'volunteer',
+                                                    'bg-success-subtle text-success': u.role === 'ngo',
+                                                    'bg-warning-subtle text-warning': u.role === 'company'
+                                                }" style="font-size: 0.8rem; padding: 6px 12px; border-radius: 12px;">{{ u.role }}</span>
+                                            </td>
+                                            <td>{{ u.extraField }}</td>
+                                            <td>
+                                                <div class="admin-table-actions">
+                                                    <button class="btn btn-outline-primary btn-sm" @click="editUser(u)">
+                                                        <i class="fa-solid fa-pen"></i> Edit
+                                                    </button>
+                                                    <button class="btn btn-outline-danger btn-sm" @click="deleteUser(u)">
+                                                        <i class="fa-solid fa-trash"></i> Delete
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </template>
+
+                                        <!-- Edit Mode -->
+                                        <template v-else>
+                                            <td>
+                                                <input type="text" v-model="editingUserData.name" class="form-control form-control-sm" required>
+                                            </td>
+                                            <td>
+                                                <input type="email" v-model="editingUserData.email" class="form-control form-control-sm" required>
+                                            </td>
+                                            <td>
+                                                <select v-model="editingUserData.role" class="form-select form-select-sm" required>
+                                                    <option value="volunteer">Volunteer</option>
+                                                    <option value="ngo">NGO</option>
+                                                    <option value="company">Company</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input type="text" v-model="editingUserData.extraField" class="form-control form-control-sm" :placeholder="extraFieldPlaceholderMap[editingUserData.role]" required>
+                                            </td>
+                                            <td>
+                                                <div class="admin-table-actions">
+                                                    <button class="btn btn-success btn-sm" @click="saveUserEdit()">
+                                                        <i class="fa-solid fa-check"></i> Save
+                                                    </button>
+                                                    <button class="btn btn-secondary btn-sm" @click="cancelUserEdit()">
+                                                        <i class="fa-solid fa-xmark"></i> Cancel
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                    <tr v-if="getAllRegisteredUsers().length === 0">
+                                        <td colspan="6" class="text-center text-muted py-4">No registered users found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions justify-content-end">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" v-if="showToast">
+            <div class="custom-toast animate-fade-in-up">
+                <i class="fa-solid" :class="toastIcon" style="color: var(--secondary); font-size: 1.3rem;"></i>
+                <span class="fw-bold">{{ toastMessage }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
