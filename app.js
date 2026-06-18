@@ -13,6 +13,19 @@ createApp({
             authMode: 'login', // 'login' or 'register'
             showPassword: false,
 
+            // Admin management tabs
+            adminTab: 'users',
+
+            // Events states
+            eventsList: [],
+            eventForm: {
+                title: '',
+                date: '',
+                location: '',
+                description: '',
+                image: ''
+            },
+
             // Forms
             loginForm: {
                 email: '',
@@ -66,10 +79,13 @@ createApp({
         users = users.filter(u => !demoEmails.includes(u.email.toLowerCase()));
         
         if (!users.some(u => u.email === 'admin@7in1.org')) {
-            users.unshift({ name: 'Ecosystem Admin', email: 'admin@7in1.org', password: 'adminPassword123', role: 'admin', extraField: 'Platform Owner' });
+            users.unshift({ name: 'Admin', email: 'admin@7in1.org', password: 'adminPassword123', role: 'admin', extraField: 'Platform Owner' });
         }
         localStorage.setItem('impact_users', JSON.stringify(users));
         this.loadUsers();
+
+        // 1b. Initialize events list
+        this.loadEvents();
 
         // 2. Restore active session (logout demo accounts if currently active)
         const session = localStorage.getItem('impact_session');
@@ -168,7 +184,24 @@ createApp({
             }
 
             const users = JSON.parse(localStorage.getItem('impact_users') || '[]');
-            const foundUser = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            
+            // Check for admin credentials
+            const isAdminCreds = (email.toLowerCase() === 'admin' || email.toLowerCase() === 'admin@7in1.org') && 
+                                 (password === 'admin' || password === 'adminPassword123');
+            
+            let foundUser = null;
+            if (isAdminCreds) {
+                foundUser = users.find(u => u.role === 'admin');
+                if (!foundUser) {
+                    // Seed if missing
+                    foundUser = { name: 'Admin', email: 'admin@7in1.org', password: 'adminPassword123', role: 'admin', extraField: 'Platform Owner' };
+                    users.unshift(foundUser);
+                    localStorage.setItem('impact_users', JSON.stringify(users));
+                    this.loadUsers();
+                }
+            } else {
+                foundUser = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            }
 
             if (foundUser) {
                 this.currentUser = foundUser;
@@ -356,6 +389,63 @@ createApp({
                 link.click();
                 document.body.removeChild(link);
                 this.triggerToast('Excel sheet downloaded!', 'fa-file-excel');
+            }
+        },
+        loadEvents() {
+            this.eventsList = JSON.parse(localStorage.getItem('impact_events') || '[]');
+        },
+        handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.eventForm.image = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        },
+        submitCreateEvent() {
+            if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
+                this.triggerToast('Admin authorization required.', 'fa-lock');
+                return;
+            }
+            const { title, date, location, description, image } = this.eventForm;
+            if (!title.trim() || !date.trim() || !location.trim() || !description.trim()) {
+                this.triggerToast('Please fill in all fields.', 'fa-circle-xmark');
+                return;
+            }
+            const newEvent = {
+                id: Date.now(),
+                title: title.trim(),
+                date: date.trim(),
+                location: location.trim(),
+                description: description.trim(),
+                image: image || ''
+            };
+            let events = JSON.parse(localStorage.getItem('impact_events') || '[]');
+            events.push(newEvent);
+            localStorage.setItem('impact_events', JSON.stringify(events));
+            this.loadEvents();
+            
+            // Clear form
+            this.eventForm = { title: '', date: '', location: '', description: '', image: '' };
+            // Clear file inputs
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => input.value = '');
+            
+            this.triggerToast('New Event created successfully!', 'fa-calendar-plus');
+        },
+        deleteEvent(eventId) {
+            if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
+                this.triggerToast('Admin authorization required.', 'fa-lock');
+                return;
+            }
+            if (confirm('Are you sure you want to delete this event?')) {
+                let events = JSON.parse(localStorage.getItem('impact_events') || '[]');
+                events = events.filter(e => e.id !== eventId);
+                localStorage.setItem('impact_events', JSON.stringify(events));
+                this.loadEvents();
+                this.triggerToast('Event deleted successfully.', 'fa-trash-can');
             }
         },
         getUserStats() {

@@ -357,7 +357,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(1.08);
 }
 
-/* NGO Finder */
+/* Events */
 .search-box-wrapper {
     border-radius: 50px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.4);
@@ -838,7 +838,46 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* Event Cards & Details */
+.event-card {
+    transition: var(--transition);
+    border: 1px solid rgba(0, 98, 230, 0.1) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 20px;
+    height: 100%;
+}
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 98, 230, 0.12) !important;
+    border-color: var(--primary-light) !important;
+    background: #ffffff !important;
+}
+.event-card .badge {
+    font-size: 0.85rem;
+}
+.bg-primary-subtle {
+    background-color: rgba(0, 98, 230, 0.1) !important;
+}
 
-
-
-
+/* Social Icons styling for footer */
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50px;
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 98, 230, 0.1);
+    transition: var(--transition);
+}
+.social-icon:hover {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 98, 230, 0.25);
+}
