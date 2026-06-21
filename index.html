@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NGO Impact Story - 7in1 Impact Ecosystem</title>
+    <title>7in1 Impact Ecosystem</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -14,1253 +13,779 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-
-<body class="welcome-body">
-    <!-- WebGL Canvas for Three.js Rendering -->
-    <canvas id="webgl-canvas"></canvas>
-
-    <!-- Scroll Spacer to give scroll heights for animations -->
-    <div class="scroll-spacer"></div>
-
-    <!-- Cinematic 3D Scene Intro Overlay -->
-    <div class="landing-intro" id="landing-intro">
-        <div class="welcome-brand text-gradient mb-3">
-            <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
-        </div>
-        <h2 class="mb-3 fw-bold" style="color: #0f172a !important;">Open Your Eyes to the Reality</h2>
-        <p class="lead" style="max-width: 600px; margin: 0 auto; color: #1e293b !important; font-weight: 600;">
-            Scroll down to lift the blindfold, turn towards the portal, and unlock stories of privilege and survival.
-        </p>
-        <div class="landing-scroll-prompt">
-            Scroll Down <i class="fa-solid fa-angle-double-down d-block mt-2"></i>
-        </div>
-    </div>
-
-    <!-- Category Reveal Menu Section -->
-    <div class="category-reveal" id="category-reveal">
-        <div class="category-header animate-fade-in-up">
-            <div class="welcome-brand text-gradient mb-3">
-                <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
-            </div>
-            <h2 class="text-dark fw-bold" style="color: #0f172a !important;">Which story would you like to experience?</h2>
-            <p class="lead mb-0" style="color: #1e293b !important; font-weight: 600;">Select an interactive card below to step into a split-screen cinematic narrative.</p>
-        </div>
-        <div class="category-card-wrapper container animate-fade-in-up delay-1">
-            <div class="row g-4 justify-content-center">
-                <!-- Education Card -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="welcome-story-card text-center cursor-pointer p-0" data-category="education" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
-                        <div class="card-img-wrapper" style="height: 160px; overflow: hidden; border-top-left-radius: 20px; border-top-right-radius: 20px; position: relative;">
-                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Education">
-                            <div class="img-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));"></div>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="welcome-story-icon text-warning">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                            </div>
-                            <h4 class="fw-bold mb-2" style="color: #0f172a !important;">Education</h4>
-                            <p class="mb-0" style="font-size: 0.9rem; line-height: 1.5; color: #1e293b !important; font-weight: 600; opacity: 0.9;">
-                                Contrast the joy of bright classroom dreams against picking trash on dark streets.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Food Card -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="welcome-story-card text-center cursor-pointer p-0" data-category="food" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
-                        <div class="card-img-wrapper" style="height: 160px; overflow: hidden; border-top-left-radius: 20px; border-top-right-radius: 20px; position: relative;">
-                            <img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=600&q=80" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Food">
-                            <div class="img-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));"></div>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="welcome-story-icon text-success">
-                                <i class="fa-solid fa-bowl-food"></i>
-                            </div>
-                            <h4 class="fw-bold mb-2" style="color: #0f172a !important;">Food</h4>
-                            <p class="mb-0" style="font-size: 0.9rem; line-height: 1.5; color: #1e293b !important; font-weight: 600; opacity: 0.9;">
-                                Compare tables of healthy family abundance with scavenging garbage for basic scraps.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Clothes Card -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="welcome-story-card text-center cursor-pointer p-0" data-category="clothes" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
-                        <div class="card-img-wrapper" style="height: 160px; overflow: hidden; border-top-left-radius: 20px; border-top-right-radius: 20px; position: relative;">
-                            <img src="https://images.unsplash.com/photo-1540221652346-e5dd6b50f3e7?auto=format&fit=crop&w=600&q=80" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Clothes">
-                            <div class="img-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));"></div>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="welcome-story-icon text-info">
-                                <i class="fa-solid fa-shirt"></i>
-                            </div>
-                            <h4 class="fw-bold mb-2" style="color: #0f172a !important;">Clothes</h4>
-                            <p class="mb-0" style="font-size: 0.9rem; line-height: 1.5; color: #1e293b !important; font-weight: 600; opacity: 0.9;">
-                                See wardrobes of seasonal design styling side-by-side with shivering in torn rags.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Orphans Card -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="welcome-story-card text-center cursor-pointer p-0" data-category="orphans" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
-                        <div class="card-img-wrapper" style="height: 160px; overflow: hidden; border-top-left-radius: 20px; border-top-right-radius: 20px; position: relative;">
-                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Orphan Kids">
-                            <div class="img-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));"></div>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="welcome-story-icon text-danger">
-                                <i class="fa-solid fa-child"></i>
-                            </div>
-                            <h4 class="fw-bold mb-2" style="color: #0f172a !important;">Orphan Kids</h4>
-                            <p class="mb-0" style="font-size: 0.9rem; line-height: 1.5; color: #1e293b !important; font-weight: 600; opacity: 0.9;">
-                                Witness parental protection and homes versus lonely orphan survival on city corners.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Cinematic Split-Screen Story Player Overlay -->
-    <div class="story-player" id="story-player">
-        <!-- Progress Bar -->
-        <div class="story-timeline">
-            <div class="story-timeline-fill" id="story-timeline-fill"></div>
-        </div>
-
-        <!-- Controls HUD -->
-        <div class="story-controls">
-            <button class="story-ctrl-btn" id="sound-btn" title="Toggle Emotional Sound">
-                <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
-            </button>
-            <button class="story-ctrl-btn" id="close-story" title="Exit Story">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- Left Panel: Privilege -->
-        <div class="story-panel story-panel-left" id="panel-left">
-            <div class="story-bg-img" id="bg-img-left"></div>
-            <div class="story-panel-overlay"></div>
-            <canvas class="story-panel-canvas" id="canvas-left"></canvas>
-            <div class="story-panel-content animate-fade-in-up">
-                <!-- Visually prominent image element -->
-                <div class="story-image-wrapper">
-                    <img id="story-img-left" src="" alt="Privilege Scene" class="img-fluid">
-                </div>
-                <div class="story-text-container">
-                    <span class="story-panel-tag">Privilege</span>
-                    <h3 class="story-panel-title" id="title-left">Standard of Life</h3>
-                    <p class="story-panel-desc" id="desc-left">Laptops, classroom comfort, and warm hopes.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Right Panel: Hardship Reality -->
-        <div class="story-panel story-panel-right" id="panel-right">
-            <div class="story-bg-img" id="bg-img-right"></div>
-            <div class="story-panel-overlay"></div>
-            <canvas class="story-panel-canvas" id="canvas-right"></canvas>
-            <div class="story-panel-content animate-fade-in-up">
-                <!-- Visually prominent image element -->
-                <div class="story-image-wrapper">
-                    <img id="story-img-right" src="" alt="Reality Scene" class="img-fluid">
-                </div>
-                <div class="story-text-container">
-                    <span class="story-panel-tag">Reality</span>
-                    <h3 class="story-panel-title" id="title-right">Struggle for Opportunity</h3>
-                    <p class="story-panel-desc" id="desc-right">Picking waste materials on street corners.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Subtitle HUD overlay -->
-        <div class="story-hud" id="story-hud">
-            <div class="story-hud-text" id="story-hud-text">Step inside the narrative...</div>
-        </div>
-    </div>
-
-    <!-- Final CTA Screen Overlay -->
-    <div class="ending-cta" id="ending-cta">
-        <!-- Backdrop Glow spots -->
-        <div class="welcome-glow welcome-glow-1"></div>
-        <div class="welcome-glow welcome-glow-2"></div>
-
-        <div class="ending-cta-container">
-            <div class="welcome-brand text-gradient mb-3 justify-content-center">
-                <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
-            </div>
-            <h2 class="fw-bold mb-4" style="color: #0f172a !important;">One small contribution can change someone’s entire future.</h2>
-            <p style="color: #1e293b !important; font-weight: 600;">
-                You have witnessed the sharp contrast between privilege and survival. Your contribution helps feed the hungry, clothe the cold, educate children, and rescue orphaned lives across India.
-            </p>
-            <div class="ending-actions">
-                <a href="home.html" class="welcome-cta-btn">
-                    Visit Our Site <i class="fa-solid fa-arrow-right"></i>
+<body>
+    <!-- Static Background -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #f5f7fa, #c3cfe2);"></div>
+    <div id="app" v-cloak>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg fixed-top custom-nav" :class="{'scrolled': isScrolled}">
+            <div class="container">
+                <a class="navbar-brand text-gradient" href="index.html">
+                    <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
                 </a>
-                <button class="btn btn-outline-glow rounded-pill px-5 py-3 fw-bold" id="btn-replay">
-                    <i class="fa-solid fa-rotate-left"></i> Explore Other Stories
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
                 </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link nav-hover" href="#marketplace">MarketPlace</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-hover" href="#services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-hover" href="events.html">Events</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-hover" href="blog.html" target="_blank">Blog</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle nav-hover" href="#" id="joinUsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                JoinUs
+                            </a>
+                            <ul class="dropdown-menu custom-dropdown" aria-labelledby="joinUsDropdown">
+                                <li><a class="dropdown-item" href="https://forms.gle/7NYadWarP4W64kip8" target="_blank"><i class="fa-solid fa-handshake"></i> VOLUNTEER</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/3xSx2DRRLrf7gck87 " target="_blank"><i class="fa-solid fa-house-chimney-medical"></i> NGO</a></li>
+                                <li><a class="dropdown-item" href="https://forms.gle/kdPxoanTKxRAXRpi9" target="_blank"><i class="fa-solid fa-building"></i> CSR COMPANY</a></li>
+                            </ul>
+                        </li>
+                        <!-- User Dropdown Menu if Logged In, otherwise Login Button -->
+                        <li class="nav-item dropdown" v-if="isLoggedIn && currentUser">
+                            <button class="btn nav-login-btn dropdown-toggle nav-hover d-inline-flex align-items-center gap-2" id="userProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                <i class="fa-solid fa-user-circle"></i> <span class="navbar-profile-text">{{ currentUser.name }}</span>
+                            </button>
+                            <ul class="dropdown-menu custom-dropdown dropdown-menu-end" aria-labelledby="userProfileDropdown">
+                                <li v-if="currentUser.role === 'admin'"><a class="dropdown-item" href="#" @click.prevent="showAdminDashboard"><i class="fa-solid fa-chart-line"></i> Admin Panel</a></li>
+                                <li v-if="currentUser.role !== 'admin'"><a class="dropdown-item" href="#" @click.prevent="showProfile"><i class="fa-solid fa-circle-user"></i> My Profile</a></li>
+                                <li><a class="dropdown-item text-danger" href="#" @click.prevent="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" v-else>
+                            <button class="btn nav-login-btn nav-hover" @click="showAuth('login')">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> Login / Register
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-overlay"></div>
+            <div class="container h-100">
+                <div class="row h-100 align-items-center justify-content-center text-center">
+                    <div class="col-lg-10 hero-content">
+                        <h1 class="display-4 fw-bold text-dark animate-fade-in-up">WELCOME To 7in1 Impact Ecosystem</h1>
+                        <p class="lead mt-4 text-black animate-fade-in-up delay-1">Connecting NGOs, volunteers and Companies To Create A Real Social Impact In India..</p>
+                        <h4 class="fst-italic text-glow mt-2 animate-fade-in-up delay-2">"Be the change you wish to see in the world"</h4>
+                        <div class="mt-5 animate-fade-in-up delay-3">
+                            <a href="#marketplace" class="btn btn-glow rounded-pill px-5 py-3">Explore Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Marketplace Section -->
+        <section class="marketplace-section section-padding" id="marketplace">
+            <div class="container">
+                <div class="text-center mb-5 section-title-wrapper">
+                    <h2 class="section-title text-dark">NGO MarketPlace</h2>
+                    <div class="title-underline"></div>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <!-- Marketplace Item 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="market-card glass-card">
+                            <div class="card-img-wrapper">
+                                <img src="imag/Handcrafted  Diyas.jpeg" class="card-img-top" alt="Marketplace Product 1">
+                                <div class="badge-custom">Handmade</div>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-heading text-dark">Handcrafted  Diyas</h5>
+                                <h6 class="card-title text-dark mb-3">Every diya is a spark of hope, created by a visually impaired artisan. Light up a dream this festive season.</h6>
+                                <h3 class="price-tag text-dark mb-4">₹199</h3>
+                                <button class="btn btn-outline-glow rounded-pill w-100 text-dark">View More <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Marketplace Item 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="market-card glass-card">
+                            <div class="card-img-wrapper">
+                                <img src="imag/Eco-Friendly Tote Bags.jpeg" class="card-img-top" alt="Marketplace Product 2">
+                                <div class="badge-custom">Handmade</div>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-heading text-dark">Eco-Friendly Tote Bags</h5>
+                                <h6 class="card-title text-dark mb-3">Woven with purpose, each bag tells a story of resilience and independence—buy a bag, be a beacon of change</h6>
+                                <h3 class="price-tag text-dark mb-4">₹145</h3>
+                                <button class="btn btn-outline-glow rounded-pill w-100 text-dark">View More <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Marketplace Item 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="market-card glass-card">
+                            <div class="card-img-wrapper">
+                                <img src="imag/Natural Bamboo Basket.jpeg" class="card-img-top" alt="Marketplace Product 3">
+                                <div class="badge-custom">Handmade</div>
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-heading text-dark">Natural Bamboo Basket</h5>
+                                <h6 class="card-title text-dark mb-3">"Eco-friendly choices that empower lives. Choose bamboo, choose a purpose."</h6>
+                                <h3 class="price-tag text-dark mb-4">₹299</h3>
+                                <button class="btn btn-outline-glow rounded-pill w-100 text-dark">View More <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Platform Monetization Services Section -->
+        <section class="services-section section-padding" id="services">
+            <div class="container">
+                <div class="text-center mb-5 section-title-wrapper">
+                    <h2 class="section-title text-dark">Platform Services</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row g-4">
+                    <!-- Service Item 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-card white-card text-center transition-hover">
+                            <div class="card-body p-4">
+                                <h4 class="card-title text-dark-gradient mb-4 fw-bold">NGO Marketing Services</h4>
+                                <div class="card-img-wrapper mb-4 custom-img-rect">
+                                    <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Service 1">
+                                </div>
+                                <p class="card-text text-dark-gradient">Amplify your reach and impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service Item 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-card white-card text-center transition-hover">
+                            <div class="card-body p-4">
+                                <h4 class="card-title text-dark-gradient mb-4 fw-bold">You Can Donate Anything</h4>
+                                <div class="card-img-wrapper mb-4 custom-img-rect">
+                                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Service 3">
+                                </div>
+                                <p class="card-text text-dark-gradient">Support the community by donating resources.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service Item 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-card white-card text-center transition-hover">
+                            <div class="card-body p-4">
+                                <h4 class="card-title text-dark-gradient mb-4 fw-bold">Volunteer Campaigns</h4>
+                                <div class="card-img-wrapper mb-4 custom-img-rect">
+                                    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Service 4">
+                                </div>
+                                <p class="card-text text-dark-gradient">Mobilize teams for your core cause.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section class="contact-section section-padding" id="contact">
+            <div class="container">
+                <div class="text-center mb-5 section-title-wrapper">
+                    <h2 class="section-title text-dark">Contact Us</h2>
+                    <div class="title-underline"></div>
+                    <p class="lead text-dark mt-3">We would love to hear from you. Get in touch with our team today!</p>
+                </div>
+
+                <div class="row justify-content-center animate-fade-in-up">
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4 p-md-5">
+                            <form @submit.prevent="submitContactForm">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="auth-form-group">
+                                            <input type="text" v-model="contactForm.name" class="auth-form-input" placeholder="Full Name" required>
+                                            <i class="fa-solid fa-user input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="auth-form-group">
+                                            <input type="tel" v-model="contactForm.mobile" class="auth-form-input" placeholder="Mobile Number" required>
+                                            <i class="fa-solid fa-phone input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="auth-form-group">
+                                            <input type="email" v-model="contactForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                            <i class="fa-solid fa-envelope input-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="auth-form-group">
+                                            <textarea v-model="contactForm.message" class="auth-form-input" style="min-height: 150px; padding-top: 15px; padding-left: 45px;" placeholder="Write your message here..." required></textarea>
+                                            <i class="fa-solid fa-comment-dots input-icon" style="top: 25px; transform: translateY(-50%);"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 text-center mt-4">
+                                        <button type="submit" class="btn btn-glow rounded-pill px-5 py-3 fw-bold">
+                                            Send via WhatsApp <i class="fa-brands fa-whatsapp ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer snippet -->
+        <footer class="footer-section py-4 text-center">
+            <div class="container">
+                <p class="mb-0 text-muted">&copy; 2026 7in1 Impact Ecosystem. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- Floating Blog Button -->
+        <a href="blog.html" class="floating-blog-btn">
+            <i class="fa-solid fa-book-open me-2"></i> Story Corner
+        </a>
+
+        <!-- Auth Modal -->
+        <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4 pt-0">
+                        <!-- Tabs -->
+                        <div class="auth-tabs-nav">
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'login' }" @click="authMode = 'login'; authError = ''">
+                                Login
+                            </div>
+                            <div class="auth-tab-btn" :class="{ active: authMode === 'register' }" @click="authMode = 'register'; authError = ''">
+                                Sign Up
+                            </div>
+                        </div>
+
+                        <!-- Alert Message -->
+                        <div v-if="authError" class="alert alert-danger d-flex align-items-center gap-2 border-0 py-2 px-3 mb-4 rounded-3" style="background: rgba(220, 53, 69, 0.1); color: #dc3545; font-size: 0.9rem;">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div>{{ authError }}</div>
+                        </div>
+
+                        <!-- LOGIN FORM -->
+                        <form v-if="authMode === 'login'" @submit.prevent="submitLogin">
+                            <div class="auth-form-group">
+                                <input type="text" v-model="loginForm.email" class="auth-form-input" placeholder="Email Address / Admin ID" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="loginForm.password" class="auth-form-input" placeholder="Password" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Sign In <i class="fa-solid fa-right-to-bracket ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Don't have an account? <a href="#" @click.prevent="authMode = 'register'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign Up</a>
+                            </p>
+                        </form>
+
+                        <!-- REGISTER FORM -->
+                        <form v-else @submit.prevent="submitRegister">
+                            <!-- Role Picker -->
+                            <label class="form-label text-dark fw-bold mb-2">Select Your Role</label>
+                            <div class="role-selector">
+                                <div class="role-option" :class="{ active: registerForm.role === 'volunteer' }" @click="setRole('volunteer')">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>Volunteer</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'ngo' }" @click="setRole('ngo')">
+                                    <i class="fa-solid fa-house-chimney-medical"></i>
+                                    <span>NGO</span>
+                                </div>
+                                <div class="role-option" :class="{ active: registerForm.role === 'company' }" @click="setRole('company')">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Company</span>
+                                </div>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.name" class="auth-form-input" placeholder="Name / Organization Name" required>
+                                <i class="fa-solid fa-user input-icon"></i>
+                            </div>
+                            
+                            <div class="auth-form-group">
+                                <input type="email" v-model="registerForm.email" class="auth-form-input" placeholder="Email Address" required>
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                            </div>
+
+                            <div class="auth-form-group">
+                                <input :type="showPassword ? 'text' : 'password'" v-model="registerForm.password" class="auth-form-input" placeholder="Password (Min. 6 chars)" required>
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <i class="fa-solid pass-toggle animate-fade-in-up" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" @click="togglePassword"></i>
+                            </div>
+
+                            <!-- Dynamic Field based on Role -->
+                            <div class="auth-form-group">
+                                <input type="text" v-model="registerForm.extraField" class="auth-form-input" :placeholder="extraFieldPlaceholderMap[registerForm.role]" required>
+                                <i class="fa-solid fa-circle-info input-icon"></i>
+                                <small class="text-muted d-block mt-1 ps-2" style="font-size: 0.78rem;">{{ extraFieldLabelMap[registerForm.role] }}</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-3 fw-bold mb-3">
+                                Create Account <i class="fa-solid fa-user-plus ms-2"></i>
+                            </button>
+                            
+                            <p class="text-center text-muted mb-0">
+                                Already have an account? <a href="#" @click.prevent="authMode = 'login'; authError = ''" class="text-gradient fw-bold text-decoration-none">Sign In</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile/Dashboard Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content custom-modal-content" v-if="currentUser">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="profileModalLabel">
+                            <i class="fa-solid fa-circle-user me-2"></i> Dashboard
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Header Card -->
+                        <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4 p-3 rounded-4" style="background: rgba(0, 98, 230, 0.05); border: 1px solid rgba(0, 98, 230, 0.1);">
+                            <div class="d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                <i class="fa-solid fa-user-check fs-2 text-primary"></i>
+                            </div>
+                            <div class="text-center text-sm-start">
+                                <h4 class="fw-bold m-0 text-dark">{{ currentUser.name }}</h4>
+                                <p class="text-muted m-0" style="font-size: 0.95rem;">{{ currentUser.email }}</p>
+                                <span class="badge bg-primary mt-2 text-capitalize px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.75rem;">
+                                    Role: {{ currentUser.role }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Custom Stats Row based on Role -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat1?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat1?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat2?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat2?.label }}</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="stat-val">{{ getUserStats().stat3?.val }}</div>
+                                    <div class="stat-lbl">{{ getUserStats().stat3?.label }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extra Detail Info -->
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold mb-1">
+                                {{ currentUser.role === 'volunteer' ? 'Skills & Interests' : (currentUser.role === 'ngo' ? 'Registration Code' : 'Corporate Identity') }}
+                            </label>
+                            <div class="bg-white border rounded-3 p-3 text-dark fw-semibold shadow-sm">
+                                <i class="fa-solid fa-circle-info text-primary me-2"></i> {{ currentUser.extraField }}
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Campaign Lists -->
+                        <div>
+                            <h5 class="fw-bold text-dark mb-3">
+                                <i class="fa-solid fa-list-check me-2 text-primary"></i> {{ getUserStats().listTitle }}
+                            </h5>
+                            <div class="dashboard-list-item d-flex justify-content-between align-items-center" v-for="(item, idx) in getUserStats().listItems" :key="idx">
+                                <div>
+                                    <h6 class="fw-bold m-0 text-dark" style="font-size: 0.95rem;">{{ item.title }}</h6>
+                                    <small class="text-muted">{{ item.desc }}</small>
+                                </div>
+                                <span class="badge" :class="{
+                                    'bg-success-subtle text-success': item.status === 'Approved' || item.status === 'Completed' || item.status === 'Live' || item.status === 'Approved & Funded',
+                                    'bg-warning-subtle text-warning': item.status === 'Pending Approval' || item.status === 'Upcoming' || item.status === 'In Progress'
+                                }" style="font-size: 0.75rem; padding: 6px 12px; border-radius: 20px;">
+                                    {{ item.status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close</button>
+                            <button class="btn btn-glow rounded-pill px-4 py-2 ms-auto" @click="logout">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Modal -->
+        <div class="modal fade" id="adminDashboardModal" tabindex="-1" aria-labelledby="adminDashboardModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content custom-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="modal-title fw-bold text-gradient ms-2" id="adminDashboardModalLabel">
+                            <i class="fa-solid fa-chart-line me-2"></i> Admin Control Panel
+                        </h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(1); opacity: 0.8;"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Admin Control Panel Tabs -->
+                        <div class="auth-tabs-nav mb-4">
+                            <div class="auth-tab-btn" :class="{ active: adminTab === 'users' }" @click="adminTab = 'users'">
+                                <i class="fa-solid fa-users me-2"></i> User Management
+                            </div>
+                            <div class="auth-tab-btn" :class="{ active: adminTab === 'events' }" @click="adminTab = 'events'">
+                                <i class="fa-solid fa-calendar-days me-2"></i> Event Management
+                            </div>
+                            <div class="auth-tab-btn" :class="{ active: adminTab === 'blogs' }" @click="adminTab = 'blogs'">
+                                <i class="fa-solid fa-book-open me-2"></i> Blog Management
+                            </div>
+                        </div>
+
+                        <!-- USER MANAGEMENT TAB -->
+                        <div v-if="adminTab === 'users'">
+                            <!-- Admin Quick Stats -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <div class="stat-val text-primary">{{ getAdminStats().volunteers }}</div>
+                                        <div class="stat-lbl">Registered Volunteers</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <div class="stat-val text-success">{{ getAdminStats().ngos }}</div>
+                                        <div class="stat-lbl">Registered NGOs</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card">
+                                        <div class="stat-val text-warning">{{ getAdminStats().companies }}</div>
+                                        <div class="stat-lbl">CSR Companies</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="stat-card" style="background: rgba(0, 98, 230, 0.1); border-color: rgba(0, 98, 230, 0.25);">
+                                        <div class="stat-val text-gradient">{{ getAdminStats().total }}</div>
+                                        <div class="stat-lbl">Total Registered Users</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Header & Actions -->
+                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-3">
+                                <h5 class="fw-bold text-dark mb-0">
+                                    <i class="fa-solid fa-users me-2 text-primary"></i> Registered Stakeholders List
+                                </h5>
+                                <button class="btn btn-export-excel rounded-pill px-4 py-2" @click="downloadRegisteredUsersExcel">
+                                    <i class="fa-solid fa-file-excel me-2"></i> Download Registered Data (Excel)
+                                </button>
+                            </div>
+
+                            <!-- Users Details Table -->
+                            <div class="admin-table-container table-responsive">
+                                <table class="table admin-table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Registration Details (Skills / Reg No. / Company)</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(u, index) in getAllRegisteredUsers()" :key="index">
+                                            <td>{{ index + 1 }}</td>
+                                            
+                                            <!-- View Mode -->
+                                            <template v-if="editingUserEmail !== u.email">
+                                                <td><strong>{{ u.name }}</strong></td>
+                                                <td>{{ u.email }}</td>
+                                                <td>
+                                                    <span class="badge text-capitalize" :class="{
+                                                        'bg-info-subtle text-info': u.role === 'volunteer',
+                                                        'bg-success-subtle text-success': u.role === 'ngo',
+                                                        'bg-warning-subtle text-warning': u.role === 'company'
+                                                    }" style="font-size: 0.8rem; padding: 6px 12px; border-radius: 12px;">{{ u.role }}</span>
+                                                </td>
+                                                <td>{{ u.extraField }}</td>
+                                                <td>
+                                                    <div class="admin-table-actions">
+                                                        <button class="btn btn-outline-primary btn-sm" @click="editUser(u)">
+                                                            <i class="fa-solid fa-pen"></i> Edit
+                                                        </button>
+                                                        <button class="btn btn-outline-danger btn-sm" @click="deleteUser(u)">
+                                                            <i class="fa-solid fa-trash"></i> Delete
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </template>
+
+                                            <!-- Edit Mode -->
+                                            <template v-else>
+                                                <td>
+                                                    <input type="text" v-model="editingUserData.name" class="form-control form-control-sm" required>
+                                                </td>
+                                                <td>
+                                                    <input type="email" v-model="editingUserData.email" class="form-control form-control-sm" required>
+                                                </td>
+                                                <td>
+                                                    <select v-model="editingUserData.role" class="form-select form-select-sm" required>
+                                                        <option value="volunteer">Volunteer</option>
+                                                        <option value="ngo">NGO</option>
+                                                        <option value="company">Company</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" v-model="editingUserData.extraField" class="form-control form-control-sm" :placeholder="extraFieldPlaceholderMap[editingUserData.role]" required>
+                                                </td>
+                                                <td>
+                                                    <div class="admin-table-actions">
+                                                        <button class="btn btn-success btn-sm" @click="saveUserEdit()">
+                                                            <i class="fa-solid fa-check"></i> Save
+                                                        </button>
+                                                        <button class="btn btn-secondary btn-sm" @click="cancelUserEdit()">
+                                                            <i class="fa-solid fa-xmark"></i> Cancel
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </template>
+                                        </tr>
+                                        <tr v-if="getAllRegisteredUsers().length === 0">
+                                            <td colspan="6" class="text-center text-muted py-4">No registered users found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- EVENT MANAGEMENT TAB -->
+                        <div v-if="adminTab === 'events'">
+                            <div class="row g-4">
+                                <!-- Create Event Form -->
+                                <div class="col-lg-5">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-calendar-plus text-primary me-2"></i> Create New Event
+                                        </h5>
+                                        <form @submit.prevent="submitCreateEvent">
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Event Title</label>
+                                                <input type="text" v-model="eventForm.title" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. Tree Plantation Drive" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Date & Time</label>
+                                                <input type="text" v-model="eventForm.date" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. 25th June 2026, 09:00 AM" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Location</label>
+                                                <input type="text" v-model="eventForm.location" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. Vastrapur Lake, Ahmedabad" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Event Image</label>
+                                                <input type="file" @change="handleImageUpload" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" accept="image/*">
+                                                <div v-if="eventForm.image" class="mt-2 text-center">
+                                                    <img :src="eventForm.image" alt="Preview" class="img-thumbnail rounded-3" style="max-height: 120px;">
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="form-label text-dark fw-semibold">Description</label>
+                                                <textarea v-model="eventForm.description" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" rows="4" placeholder="Brief event description..." required></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-glow w-100 rounded-pill py-2.5 fw-bold">
+                                                Create Event <i class="fa-solid fa-plus ms-2"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Current Events Table -->
+                                <div class="col-lg-7">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-list-check text-success me-2"></i> Current Events List
+                                        </h5>
+                                        <div class="table-responsive">
+                                            <table class="table admin-table align-middle">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Event</th>
+                                                        <th>Date / Location</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr v-for="event in eventsList" :key="event.id">
+                                                        <td>
+                                                            <strong>{{ event.title }}</strong>
+                                                        </td>
+                                                        <td>
+                                                            <div style="font-size: 0.85rem;"><i class="fa-solid fa-calendar text-muted me-1"></i> {{ event.date }}</div>
+                                                            <div style="font-size: 0.85rem;" class="text-muted"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ event.location }}</div>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn btn-outline-danger btn-sm" @click="deleteEvent(event.id)">
+                                                                <i class="fa-solid fa-trash"></i> Delete
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr v-if="eventsList.length === 0">
+                                                        <td colspan="3" class="text-center text-muted py-4">No events scheduled.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BLOG MANAGEMENT TAB -->
+                        <div v-if="adminTab === 'blogs'">
+                            <div class="row g-4">
+                                <!-- Create/Edit Blog Form -->
+                                <div class="col-lg-5">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-file-pen text-primary me-2"></i> {{ editingBlogId ? 'Edit Blog' : 'Create New Blog' }}
+                                        </h5>
+                                        <form @submit.prevent="submitCreateBlog">
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Blog Title</label>
+                                                <input type="text" v-model="blogForm.title" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. Empowering Lives through Art" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Subtitle / Summary</label>
+                                                <input type="text" v-model="blogForm.subtitle" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="Brief summary of the story..." required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Blog Image (Banner)</label>
+                                                <input type="file" @change="handleBlogImageUpload" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" accept="image/*">
+                                                <div v-if="blogForm.image" class="mt-2 text-center">
+                                                    <img :src="blogForm.image" alt="Preview" class="img-thumbnail rounded-3" style="max-height: 100px;">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Video Upload (MP4)</label>
+                                                <input type="file" @change="handleBlogVideoUpload" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" accept="video/mp4">
+                                                <div v-if="blogForm.video" class="mt-2 text-center">
+                                                    <video :src="blogForm.video" controls class="img-thumbnail rounded-3" style="max-height: 100px; max-width: 100%;"></video>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="form-label text-dark fw-semibold">Instagram Link</label>
+                                                <input type="url" v-model="blogForm.instagramLink" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. https://instagram.com/p/..." required>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-glow flex-grow-1 rounded-pill py-2.5 fw-bold">
+                                                    {{ editingBlogId ? 'Save Changes' : 'Publish Blog' }} <i class="fa-solid fa-upload ms-2"></i>
+                                                </button>
+                                                <button v-if="editingBlogId" type="button" @click="cancelBlogEdit" class="btn btn-secondary rounded-pill px-4 py-2.5 fw-bold">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Current Blogs Table -->
+                                <div class="col-lg-7">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-list text-success me-2"></i> Published Blogs List
+                                        </h5>
+                                        <div class="table-responsive">
+                                            <table class="table admin-table align-middle">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Blog Details</th>
+                                                        <th>Instagram Link</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr v-for="blog in blogsList" :key="blog.id">
+                                                        <td>
+                                                            <strong>{{ blog.title }}</strong>
+                                                            <div class="text-muted small text-truncate" style="max-width: 200px;">{{ blog.subtitle }}</div>
+                                                        </td>
+                                                        <td>
+                                                            <a :href="blog.instagramLink" target="_blank" class="text-truncate d-inline-block small" style="max-width: 150px;">{{ blog.instagramLink }}</a>
+                                                        </td>
+                                                        <td>
+                                                            <div class="admin-table-actions">
+                                                                <button class="btn btn-outline-primary btn-sm" @click="editBlog(blog)">
+                                                                    <i class="fa-solid fa-pen"></i> Edit
+                                                                </button>
+                                                                <button class="btn btn-outline-danger btn-sm" @click="deleteBlog(blog.id)">
+                                                                    <i class="fa-solid fa-trash"></i> Delete
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr v-if="blogsList.length === 0">
+                                                        <td colspan="3" class="text-center text-muted py-4">No blogs published.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Actions -->
+                        <div class="dashboard-actions justify-content-end">
+                            <button class="btn btn-outline-glow rounded-pill px-4 py-2 text-dark" data-bs-dismiss="modal">Close Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" v-if="showToast">
+            <div class="custom-toast animate-fade-in-up">
+                <i class="fa-solid" :class="toastIcon" style="color: var(--secondary); font-size: 1.3rem;"></i>
+                <span class="fw-bold">{{ toastMessage }}</span>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Dependencies -->
-    <!-- Three.js (3D engine) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Three.js GLTFLoader -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <!-- GSAP (Core transitions) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <!-- Vanilla Tilt.js (3D Card Hover) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-
-    <!-- Main Logic Script -->
-    <script>
-        // Story Data Setup
-        const storyData = {
-            education: {
-                leftTitle: "Safe Classrooms",
-                leftDesc: "Some children learn in safe and comfortable schools.",
-                leftImg: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
-                rightTitle: "Child Labor",
-                rightDesc: "Some children work instead of getting an education.",
-                rightImg: "https://images.unsplash.com/photo-1618060932014-4eb9c1fc5592?auto=format&fit=crop&w=1200&q=80",
-                narratives: [
-                    "Every child deserves a chance to learn and grow in school.",
-                    "But many are forced to work on the streets instead of getting an education.",
-                    "No child should have to choose survival over school.",
-                    "Your support can help them get back to school and build a bright future."
-                ]
-            },
-            food: {
-                leftTitle: "Healthy Meals",
-                leftDesc: "Some children enjoy healthy meals every day.",
-                leftImg: "https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=1200&q=80",
-                rightTitle: "Daily Survival",
-                rightDesc: "Some children search for food just to survive.",
-                rightImg: "https://images.unsplash.com/photo-1599740831119-b2234a469b8c?auto=format&fit=crop&w=1200&q=80",
-                narratives: [
-                    "Having three warm meals a day is a blessing we take for granted.",
-                    "Yet, thousands of children search through trash piles just to find a crumb of bread.",
-                    "No childhood should be spent fighting hunger.",
-                    "A small contribution from you can feed a hungry child today."
-                ]
-            },
-            clothes: {
-                leftTitle: "Clean Clothes",
-                leftDesc: "Some children wear clean and comfortable clothes.",
-                leftImg: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80",
-                rightTitle: "Thin Rags",
-                rightDesc: "Some children struggle without basic clothing.",
-                rightImg: "https://images.unsplash.com/photo-1473116763269-255ea760f3f9?auto=format&fit=crop&w=1200&q=80",
-                narratives: [
-                    "We wear warm, clean clothes to protect ourselves every day.",
-                    "But on the same streets, children shiver in thin, torn rags.",
-                    "Every human being deserves to feel warm, safe, and dignified.",
-                    "Your donation can provide clean clothes and warmth to those in need."
-                ]
-            },
-            orphans: {
-                leftTitle: "Family Love",
-                leftDesc: "Some children grow up with love and family support.",
-                leftImg: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80",
-                rightTitle: "Growing Up Alone",
-                rightDesc: "Some children grow up alone without anyone beside them.",
-                rightImg: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
-                narratives: [
-                    "A loving family gives us a safe home and a guiding hand.",
-                    "But orphaned children face this world alone, with no one to hold them.",
-                    "No child should grow up feeling unloved and forgotten.",
-                    "Help us sponsor shelters, warmth, and supportive mentoring for orphan homes."
-                ]
-            }
-        };
-
-        // DOM elements
-        const webglCanvas = document.getElementById('webgl-canvas');
-        const introEl = document.getElementById('landing-intro');
-        const categoriesEl = document.getElementById('category-reveal');
-        const playerEl = document.getElementById('story-player');
-        const hudEl = document.getElementById('story-hud');
-        const hudTextEl = document.getElementById('story-hud-text');
-        const endingEl = document.getElementById('ending-cta');
-        const timelineFill = document.getElementById('story-timeline-fill');
-        
-        const closeStoryBtn = document.getElementById('close-story');
-        const soundBtn = document.getElementById('sound-btn');
-        const soundIcon = document.getElementById('sound-icon');
-        const replayBtn = document.getElementById('btn-replay');
-
-        const bgImgLeft = document.getElementById('bg-img-left');
-        const bgImgRight = document.getElementById('bg-img-right');
-        const titleLeft = document.getElementById('title-left');
-        const titleRight = document.getElementById('title-right');
-        const descLeft = document.getElementById('desc-left');
-        const descRight = document.getElementById('desc-right');
-
-        // Audio Synth Variables (Melancholy Ambient Piano)
-        let audioCtx = null;
-        let isMuted = true;
-        let sequencerId = null;
-
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playSynthNote(frequency, startTime, duration) {
-            if (isMuted || !audioCtx) return;
-
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            const filterNode = audioCtx.createBiquadFilter();
-
-            osc.type = 'triangle'; // Soft piano-like tone
-            osc.frequency.setValueAtTime(frequency, startTime);
-
-            filterNode.type = 'lowpass';
-            filterNode.frequency.setValueAtTime(800, startTime);
-            filterNode.Q.setValueAtTime(1, startTime);
-
-            // Envelope config (long attack, long decay, emotional feel)
-            gainNode.gain.setValueAtTime(0, startTime);
-            gainNode.gain.linearRampToValueAtTime(0.12, startTime + 0.15); // Attack
-            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration); // Decay/Release
-
-            osc.connect(filterNode);
-            filterNode.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc.start(startTime);
-            osc.stop(startTime + duration);
-        }
-
-        function startMelancholySequencer() {
-            if (sequencerId) return;
-
-            // A Minor chord arpeggios
-            const arpeggioNotes = [220, 261.63, 329.63, 293.66, 329.63, 392.00, 329.63, 261.63]; // A2, C3, E3, D3, E3, G3, E3, C3
-            let step = 0;
-
-            const lookahead = 200; // ms
-            const scheduleInterval = 100; // ms
-            let nextNoteTime = audioCtx ? audioCtx.currentTime : 0;
-
-            function scheduler() {
-                if (isMuted || !audioCtx) return;
-                while (nextNoteTime < audioCtx.currentTime + (lookahead / 1000)) {
-                    playSynthNote(arpeggioNotes[step], nextNoteTime, 2.5);
-                    step = (step + 1) % arpeggioNotes.length;
-                    nextNoteTime += 0.8; // Time spacing between notes
-                }
-            }
-
-            sequencerId = setInterval(scheduler, scheduleInterval);
-        }
-
-        function stopMelancholySequencer() {
-            if (sequencerId) {
-                clearInterval(sequencerId);
-                sequencerId = null;
-            }
-        }
-
-        soundBtn.addEventListener('click', () => {
-            initAudio();
-            isMuted = !isMuted;
-            if (!isMuted) {
-                soundIcon.className = "fa-solid fa-volume-high text-gradient";
-                // Add mini waves animation to sound button
-                soundBtn.innerHTML = `<i class="fa-solid fa-volume-high" id="sound-icon"></i>
-                                      <div class="sound-active-waves">
-                                          <div class="sound-wave"></div>
-                                          <div class="sound-wave"></div>
-                                          <div class="sound-wave"></div>
-                                      </div>`;
-                startMelancholySequencer();
-            } else {
-                soundBtn.innerHTML = `<i class="fa-solid fa-volume-xmark" id="sound-icon"></i>`;
-                soundIcon.className = "fa-solid fa-volume-xmark";
-                stopMelancholySequencer();
-            }
-        });
-
-
-        // Three.js 3D Engine Setup
-        let scene, camera, renderer, characterGroup, blindfold, leftDoorPivot, rightDoorPivot, particleSystem;
-        let leftShoulderBone = null, rightShoulderBone = null, leftElbowBone = null, rightElbowBone = null, leftHandBone = null, rightHandBone = null;
-        let mannequinParts = [];
-        let blindfoldStartY = 2.22;
-        let blindfoldHeightOffset = 1.5;
-
-        function setGroupOpacity(group, opacity) {
-            if (!group) return;
-            group.traverse(child => {
-                if (child.isMesh && child.material) {
-                    child.material.opacity = opacity;
-                    child.material.transparent = true;
-                }
-            });
-        }
-
-        function createClothTexture() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 128;
-            canvas.height = 128;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#880808';
-            ctx.fillRect(0, 0, 128, 128);
-            
-            // Draw fine fabric threads pattern (crosshatch)
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-            ctx.lineWidth = 1;
-            for (let i = 0; i < 128; i += 4) {
-                ctx.beginPath();
-                ctx.moveTo(i, 0);
-                ctx.lineTo(i, 128);
-                ctx.stroke();
-                
-                ctx.beginPath();
-                ctx.moveTo(0, i);
-                ctx.lineTo(128, i);
-                ctx.stroke();
-            }
-            
-            const texture = new THREE.CanvasTexture(canvas);
-            texture.wrapS = THREE.RepeatWrapping;
-            texture.wrapT = THREE.RepeatWrapping;
-            texture.repeat.set(12, 3);
-            return texture;
-        }
-
-        function createClothBlindfold() {
-            const group = new THREE.Group();
-            const clothTexture = createClothTexture();
-
-            const clothMat = new THREE.MeshStandardMaterial({
-                color: 0x880808, // Premium deep red cloth
-                bumpMap: clothTexture,
-                bumpScale: 0.012,
-                roughness: 0.9,
-                metalness: 0.05,
-                transparent: true,
-                opacity: 1,
-                side: THREE.DoubleSide
-            });
-
-            // 1. Band wrapping the head with cloth folds/wrinkles (Cylinder geometry with 24 radial and 4 height segments)
-            const bandGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.22, 24, 4, true);
-            
-            // Perturb vertices to create folds
-            const posBand = bandGeo.attributes.position;
-            for (let i = 0; i < posBand.count; i++) {
-                const x = posBand.getX(i);
-                const y = posBand.getY(i);
-                const z = posBand.getZ(i);
-                
-                const angle = Math.atan2(z, x);
-                const fold = Math.sin(angle * 6) * Math.cos(y * 15) * 0.015;
-                const verticalOffset = Math.cos(angle * 3) * 0.008;
-                
-                posBand.setX(i, x + Math.cos(angle) * fold);
-                posBand.setY(i, y + verticalOffset);
-                posBand.setZ(i, z + Math.sin(angle) * fold);
-            }
-            bandGeo.computeVertexNormals();
-            
-            const band = new THREE.Mesh(bandGeo, clothMat);
-            band.rotation.y = Math.PI / 2; // Orient correctly
-            group.add(band);
-
-            // 2. Knot at the back (positive Z)
-            const knotGroup = new THREE.Group();
-            
-            const knotGeo = new THREE.SphereGeometry(0.12, 12, 12);
-            const knotLeft = new THREE.Mesh(knotGeo, clothMat);
-            knotLeft.position.set(-0.05, 0, 0.54);
-            knotLeft.scale.set(1, 0.7, 0.6);
-            knotGroup.add(knotLeft);
-
-            const knotRight = new THREE.Mesh(knotGeo, clothMat);
-            knotRight.position.set(0.05, 0, 0.54);
-            knotRight.scale.set(1, 0.7, 0.6);
-            knotGroup.add(knotRight);
-
-            // Tied center wrap (Torus ring)
-            const wrapGeo = new THREE.TorusGeometry(0.08, 0.04, 8, 16);
-            const wrap = new THREE.Mesh(wrapGeo, clothMat);
-            wrap.position.set(0, 0, 0.53);
-            wrap.rotation.y = Math.PI / 2;
-            wrap.scale.set(1.5, 1, 1);
-            knotGroup.add(wrap);
-            
-            group.add(knotGroup);
-
-            // 3. Hanging ribbon tails curved organically using sine waves
-            // Left Tail (8 height segments)
-            const tail1Geo = new THREE.BoxGeometry(0.12, 0.8, 0.01, 1, 8, 1);
-            tail1Geo.translate(0, -0.4, 0); // Move origin to top
-            
-            const posTail1 = tail1Geo.attributes.position;
-            for (let i = 0; i < posTail1.count; i++) {
-                const y = posTail1.getY(i);
-                const curveZ = Math.sin(y * 4) * 0.04;
-                const curveX = Math.cos(y * 3) * 0.02;
-                posTail1.setZ(i, posTail1.getZ(i) + curveZ);
-                posTail1.setX(i, posTail1.getX(i) + curveX);
-            }
-            tail1Geo.computeVertexNormals();
-            
-            const tail1 = new THREE.Mesh(tail1Geo, clothMat);
-            tail1.position.set(-0.05, -0.05, 0.55);
-            tail1.rotation.set(0.12, -0.08, 0.08);
-            tail1.castShadow = true;
-            group.add(tail1);
-
-            // Right Tail (10 height segments)
-            const tail2Geo = new THREE.BoxGeometry(0.1, 0.95, 0.01, 1, 10, 1);
-            tail2Geo.translate(0, -0.475, 0);
-            
-            const posTail2 = tail2Geo.attributes.position;
-            for (let i = 0; i < posTail2.count; i++) {
-                const y = posTail2.getY(i);
-                const curveZ = Math.sin(y * 3.5 - 0.5) * 0.06;
-                const curveX = Math.cos(y * 4.5 + 0.2) * 0.03;
-                posTail2.setZ(i, posTail2.getZ(i) + curveZ);
-                posTail2.setX(i, posTail2.getX(i) + curveX);
-            }
-            tail2Geo.computeVertexNormals();
-            
-            const tail2 = new THREE.Mesh(tail2Geo, clothMat);
-            tail2.position.set(0.05, -0.05, 0.55);
-            tail2.rotation.set(0.18, 0.08, -0.06);
-            tail2.castShadow = true;
-            group.add(tail2);
-
-            return group;
-        }
-
-        function createMannequinFallback() {
-            // Torso / Chest
-            const chestGeo = new THREE.CylinderGeometry(0.48, 0.4, 1.1, 16);
-            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.6, metalness: 0.15 });
-            const chest = new THREE.Mesh(chestGeo, bodyMat);
-            chest.position.y = 1.25;
-            chest.castShadow = true;
-            chest.receiveShadow = true;
-            characterGroup.add(chest);
-            mannequinParts.push(chest);
-
-            // Torso / Hips
-            const hipsGeo = new THREE.CylinderGeometry(0.4, 0.42, 0.6, 16);
-            const hips = new THREE.Mesh(hipsGeo, bodyMat);
-            hips.position.y = 0.5;
-            hips.castShadow = true;
-            hips.receiveShadow = true;
-            characterGroup.add(hips);
-            mannequinParts.push(hips);
-
-            // Neck
-            const neckGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.35, 16);
-            const neck = new THREE.Mesh(neckGeo, bodyMat);
-            neck.position.y = 1.85;
-            neck.castShadow = true;
-            characterGroup.add(neck);
-            mannequinParts.push(neck);
-
-            // Mannequin Head
-            const headGeo = new THREE.SphereGeometry(0.55, 32, 32);
-            const headMat = new THREE.MeshStandardMaterial({ color: 0x7b8a9e, roughness: 0.5 });
-            const head = new THREE.Mesh(headGeo, headMat);
-            head.position.y = 2.2;
-            head.castShadow = true;
-            characterGroup.add(head);
-            mannequinParts.push(head);
-
-            // Stylized Eyes (Behind blindfold, black small spheres facing negative Z)
-            const eyeGeo = new THREE.SphereGeometry(0.06, 16, 16);
-            const eyeMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-            const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-            leftEye.position.set(-0.16, 2.2, -0.48);
-            characterGroup.add(leftEye);
-            mannequinParts.push(leftEye);
-
-            const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-            rightEye.position.set(0.16, 2.2, -0.48);
-            characterGroup.add(rightEye);
-            mannequinParts.push(rightEye);
-
-            // Left Arm
-            const upperArmLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.9, 16), bodyMat);
-            upperArmLeft.position.set(-0.62, 1.3, 0);
-            upperArmLeft.castShadow = true;
-            characterGroup.add(upperArmLeft);
-            mannequinParts.push(upperArmLeft);
-
-            const lowerArmLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.8, 16), bodyMat);
-            lowerArmLeft.position.set(-0.62, 0.55, 0);
-            lowerArmLeft.castShadow = true;
-            characterGroup.add(lowerArmLeft);
-            mannequinParts.push(lowerArmLeft);
-
-            const handLeft = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), bodyMat);
-            handLeft.position.set(-0.62, 0.1, 0);
-            handLeft.castShadow = true;
-            characterGroup.add(handLeft);
-            mannequinParts.push(handLeft);
-
-            // Right Arm
-            const upperArmRight = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.9, 16), bodyMat);
-            upperArmRight.position.set(0.62, 1.3, 0);
-            upperArmRight.castShadow = true;
-            characterGroup.add(upperArmRight);
-            mannequinParts.push(upperArmRight);
-
-            const lowerArmRight = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.8, 16), bodyMat);
-            lowerArmRight.position.set(0.62, 0.55, 0);
-            lowerArmRight.castShadow = true;
-            characterGroup.add(lowerArmRight);
-            mannequinParts.push(lowerArmRight);
-
-            const handRight = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), bodyMat);
-            handRight.position.set(0.62, 0.1, 0);
-            handRight.castShadow = true;
-            characterGroup.add(handRight);
-            mannequinParts.push(handRight);
-
-            // Left Leg
-            const thighLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 1.0, 16), bodyMat);
-            thighLeft.position.set(-0.22, -0.2, 0);
-            thighLeft.castShadow = true;
-            characterGroup.add(thighLeft);
-            mannequinParts.push(thighLeft);
-
-            const shinLeft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.9, 16), bodyMat);
-            shinLeft.position.set(-0.22, -1.15, 0);
-            shinLeft.castShadow = true;
-            characterGroup.add(shinLeft);
-            mannequinParts.push(shinLeft);
-
-            const footLeft = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.35), bodyMat);
-            footLeft.position.set(-0.22, -1.6, 0.08);
-            footLeft.castShadow = true;
-            characterGroup.add(footLeft);
-            mannequinParts.push(footLeft);
-
-            // Right Leg
-            const thighRight = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 1.0, 16), bodyMat);
-            thighRight.position.set(0.22, -0.2, 0);
-            thighRight.castShadow = true;
-            characterGroup.add(thighRight);
-            mannequinParts.push(thighRight);
-
-            const shinRight = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.9, 16), bodyMat);
-            shinRight.position.set(0.22, -1.15, 0);
-            shinRight.castShadow = true;
-            characterGroup.add(shinRight);
-            mannequinParts.push(shinRight);
-
-            const footRight = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.35), bodyMat);
-            footRight.position.set(0.22, -1.6, 0.08);
-            footRight.castShadow = true;
-            characterGroup.add(footRight);
-            mannequinParts.push(footRight);
-        }
-
-        function init3D() {
-            // Scene & Renderer
-            scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0xc3cfe2, 0.035); // Light fog matching the page background
-
-            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-            camera.position.set(0, 0.5, 9);
-
-            renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-            // Lights (Increased values for clean 3D character and background visibility)
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85); // Bright white ambient glow
-            scene.add(ambientLight);
-
-            const spotLight = new THREE.SpotLight(0xffffff, 3.0); // Strong front key light
-            spotLight.position.set(0, 6, 8);
-            spotLight.castShadow = true;
-            spotLight.shadow.mapSize.width = 1024;
-            spotLight.shadow.mapSize.height = 1024;
-            spotLight.shadow.bias = -0.001;
-            scene.add(spotLight);
-
-            const backLight = new THREE.PointLight(0xffaa44, 2.5, 20); // Warm light behind double doors
-            backLight.position.set(0, 0.5, -6.5);
-            scene.add(backLight);
-
-            // Procedural Character Group
-            characterGroup = new THREE.Group();
-            characterGroup.position.set(0, -0.5, 1); // Shipped slightly up so feet align with floor
-            scene.add(characterGroup);
-
-            // Floor Plane
-            const floorGeo = new THREE.PlaneGeometry(30, 30);
-            const floorMat = new THREE.MeshStandardMaterial({ 
-                color: 0xc3cfe2, // Light slate/grey floor
-                roughness: 0.5, 
-                metalness: 0.1 
-            });
-            const floor = new THREE.Mesh(floorGeo, floorMat);
-            floor.rotation.x = -Math.PI / 2;
-            floor.position.y = -2.1; // Rest just below the feet
-            floor.receiveShadow = true;
-            scene.add(floor);
-
-            // Floor Grid Helper (highly visible and premium)
-            const gridHelper = new THREE.GridHelper(30, 30, 0x0062e6, 0xaec6cf);
-            gridHelper.position.y = -2.09;
-            scene.add(gridHelper);
-
-            // Blindfold (Cloth blindfold group containing band, knot, tails)
-            blindfold = createClothBlindfold();
-            blindfold.position.set(0, 2.22, 0);
-            characterGroup.add(blindfold);
-
-            // Initialize fallback mannequin first
-            createMannequinFallback();
-
-            // Load Realistic Human Model
-            const loader = new THREE.GLTFLoader();
-            // Michelle.glb is a high quality casual female model from Three.js examples
-            loader.load('https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/models/gltf/Michelle.glb', function (gltf) {
-                // Remove fallback mannequin parts
-                mannequinParts.forEach(part => characterGroup.remove(part));
-                mannequinParts = [];
-
-                const model = gltf.scene;
-                model.scale.set(1.4, 1.4, 1.4);
-                model.position.set(0, -1.6, -0.5); // Position so feet touch the floor correctly
-                model.rotation.y = 0; // Starts facing the door (negative Z)
-                
-                // Find and track arm bones to hold attention position in frame loop
-                model.traverse(function (child) {
-                    if (child.isMesh) {
-                        child.castShadow = true;
-                        child.receiveShadow = true;
-                    }
-                    
-                    const name = child.name;
-                    if (!name) return;
-                    const lowerName = name.toLowerCase();
-
-                    // Match Left Shoulder (Upper Arm) - Check for exact names first, then fallback to case-insensitive match
-                    if (name === 'mixamorigLeftArm' || name === 'mixamorigLeftUpArm' || name === 'LeftArm' || name === 'LeftUpArm') {
-                        leftShoulderBone = child;
-                    } else if (!leftShoulderBone) {
-                        if (lowerName.includes('left') && lowerName.includes('arm') && !lowerName.includes('fore') && !lowerName.includes('shoulder') && !lowerName.includes('hand') && !lowerName.includes('clavicle') && !lowerName.includes('wrist') && !lowerName.includes('twist') && !lowerName.includes('roll')) {
-                            leftShoulderBone = child;
-                        }
-                    }
-
-                    // Match Right Shoulder (Upper Arm) - Check for exact names first, then fallback to case-insensitive match
-                    if (name === 'mixamorigRightArm' || name === 'mixamorigRightUpArm' || name === 'RightArm' || name === 'RightUpArm') {
-                        rightShoulderBone = child;
-                    } else if (!rightShoulderBone) {
-                        if (lowerName.includes('right') && lowerName.includes('arm') && !lowerName.includes('fore') && !lowerName.includes('shoulder') && !lowerName.includes('hand') && !lowerName.includes('clavicle') && !lowerName.includes('wrist') && !lowerName.includes('twist') && !lowerName.includes('roll')) {
-                            rightShoulderBone = child;
-                        }
-                    }
-
-                    // Match Left Elbow (Forearm)
-                    if (name === 'mixamorigLeftForeArm' || name === 'LeftForeArm' || name === 'LeftForearm') {
-                        leftElbowBone = child;
-                    } else if (!leftElbowBone) {
-                        if (lowerName.includes('left') && (lowerName.includes('fore') || lowerName.includes('elbow') || (lowerName.includes('arm') && lowerName.includes('fore')))) {
-                            leftElbowBone = child;
-                        }
-                    }
-
-                    // Match Right Elbow (Forearm)
-                    if (name === 'mixamorigRightForeArm' || name === 'RightForeArm' || name === 'RightForearm') {
-                        rightElbowBone = child;
-                    } else if (!rightElbowBone) {
-                        if (lowerName.includes('right') && (lowerName.includes('fore') || lowerName.includes('elbow') || (lowerName.includes('arm') && lowerName.includes('fore')))) {
-                            rightElbowBone = child;
-                        }
-                    }
-
-                    // Match Left Hand
-                    if (name === 'mixamorigLeftHand' || name === 'LeftHand') {
-                        leftHandBone = child;
-                    } else if (!leftHandBone) {
-                        if (lowerName.includes('left') && (lowerName.includes('hand') || lowerName.includes('wrist'))) {
-                            leftHandBone = child;
-                        }
-                    }
-
-                    // Match Right Hand
-                    if (name === 'mixamorigRightHand' || name === 'RightHand') {
-                        rightHandBone = child;
-                    } else if (!rightHandBone) {
-                        if (lowerName.includes('right') && (lowerName.includes('hand') || lowerName.includes('wrist'))) {
-                            rightHandBone = child;
-                        }
-                    }
-                });
-
-                // Add to our character group
-                characterGroup.add(model);
-
-                // Reposition blindfold to fit Michelle's face
-                blindfold.scale.set(0.65, 0.9, 0.65);
-                blindfoldStartY = 0.68;
-                blindfoldHeightOffset = 1.2;
-                blindfold.position.set(0, blindfoldStartY, -0.5); // Set custom Z for Michelle's head center
-            }, undefined, function (error) {
-                console.error('Error loading realistic 3D model, fallback remains active:', error);
-            });
-
-            // Portal double doors behind character
-            const doorMat = new THREE.MeshStandardMaterial({ 
-                color: 0x1e293b, 
-                roughness: 0.7, 
-                metalness: 0.3,
-                bumpScale: 0.05
-            });
-
-            const goldMat = new THREE.MeshStandardMaterial({
-                color: 0xd4af37, // Metallic gold
-                roughness: 0.15,
-                metalness: 0.9,
-                bumpScale: 0.02
-            });
-
-            // Door Frame (Hollow structure to allow warm light through)
-            const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
-            
-            // Left post
-            const leftPost = new THREE.Mesh(new THREE.BoxGeometry(0.3, 10.3, 0.4), frameMat);
-            leftPost.position.set(-4.15, 2.9, -4.95);
-            scene.add(leftPost);
-
-            // Right post
-            const rightPost = new THREE.Mesh(new THREE.BoxGeometry(0.3, 10.3, 0.4), frameMat);
-            rightPost.position.set(4.15, 2.9, -4.95);
-            scene.add(rightPost);
-
-            // Top lintel
-            const topLintel = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.3, 0.4), frameMat);
-            topLintel.position.set(0, 8.05, -4.95);
-            scene.add(topLintel);
-
-            // Left Door Pivot Hinge Setup
-            leftDoorPivot = new THREE.Group();
-            leftDoorPivot.position.set(-4, 2.9, -4.8);
-            scene.add(leftDoorPivot);
-
-            const leftDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(4, 10, 0.15), doorMat);
-            leftDoorMesh.position.set(2, 0, 0); // Offset so pivot acts as hinge on left side
-            leftDoorMesh.castShadow = true;
-            leftDoorPivot.add(leftDoorMesh);
-
-            // Right Door Pivot Hinge Setup
-            rightDoorPivot = new THREE.Group();
-            rightDoorPivot.position.set(4, 2.9, -4.8);
-            scene.add(rightDoorPivot);
-
-            const rightDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(4, 10, 0.15), doorMat);
-            rightDoorMesh.position.set(-2, 0, 0); // Offset so pivot acts as hinge on right side
-            rightDoorMesh.castShadow = true;
-            rightDoorPivot.add(rightDoorMesh);
-
-            // Add Gold Decorative Panels to doors
-            function addGoldPanels(mesh, isLeft) {
-                // Upper Panel border
-                const upperGold = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.2, 0.02), goldMat);
-                upperGold.position.set(0, 2, 0.08);
-                mesh.add(upperGold);
-
-                const upperInner = new THREE.Mesh(new THREE.BoxGeometry(3.0, 4.0, 0.03), doorMat);
-                upperInner.position.set(0, 2, 0.081);
-                mesh.add(upperInner);
-
-                // Lower Panel border
-                const lowerGold = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.2, 0.02), goldMat);
-                lowerGold.position.set(0, -2, 0.08);
-                mesh.add(lowerGold);
-
-                const lowerInner = new THREE.Mesh(new THREE.BoxGeometry(3.0, 4.0, 0.03), doorMat);
-                lowerInner.position.set(0, -2, 0.081);
-                mesh.add(lowerInner);
-
-                // Door Handle
-                const handle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.2, 0.08), goldMat);
-                handle.position.set(isLeft ? 1.7 : -1.7, 0, 0.09);
-                mesh.add(handle);
-            }
-
-            addGoldPanels(leftDoorMesh, true);
-            addGoldPanels(rightDoorMesh, false);
-
-            // Volumetric dust particles floating in room (Full screen animation)
-            const particleCount = 420;
-            const particleGeo = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-
-            for (let i = 0; i < particleCount * 3; i += 3) {
-                positions[i] = (Math.random() - 0.5) * 20;
-                positions[i + 1] = (Math.random() - 0.5) * 12;
-                positions[i + 2] = (Math.random() - 0.5) * 20;
-            }
-
-            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            const particleMat = new THREE.PointsMaterial({
-                size: 0.08,
-                color: 0xffffff,
-                transparent: true,
-                opacity: 0.5,
-                blending: THREE.AdditiveBlending
-            });
-
-            particleSystem = new THREE.Points(particleGeo, particleMat);
-            scene.add(particleSystem);
-        }
-
-        // 3D Animation Frame Loop
-        function animate() {
-            requestAnimationFrame(animate);
-
-            const time = Date.now() * 0.001;
-
-            // Slowly rotate dust particle system for floating dynamic feel across the screen
-            if (particleSystem) {
-                particleSystem.rotation.y += 0.0006;
-                particleSystem.rotation.x += 0.0002;
-            }
-
-            // Enforce character attention pose every frame (straight arms 90 degrees down along torso)
-            if (leftShoulderBone) leftShoulderBone.rotation.set(0, 0, -1.57);
-            if (rightShoulderBone) rightShoulderBone.rotation.set(0, 0, 1.57);
-            if (leftElbowBone) leftElbowBone.rotation.set(0, 0, 0);
-            if (rightElbowBone) rightElbowBone.rotation.set(0, 0, 0);
-            if (leftHandBone) leftHandBone.rotation.set(0, 0, 0);
-            if (rightHandBone) rightHandBone.rotation.set(0, 0, 0);
-
-            // Subtle breathing and swaying animation across the entire screen
-            if (characterGroup) {
-                characterGroup.position.y = -0.5 + Math.sin(time) * 0.04;
-            }
-            if (camera) {
-                camera.position.x = Math.sin(time * 0.5) * 0.12;
-                camera.position.y = 0.5 + Math.cos(time * 0.7) * 0.08;
-            }
-
-            renderer.render(scene, camera);
-        }
-
-        // Custom high-performance Scroll triggered Scene Updates
-        function handleScrollTransition() {
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            if (maxScroll <= 0) return;
-
-            const scrollPercent = window.scrollY / maxScroll;
-
-            // Intro elements fadeout
-            if (scrollPercent < 0.3) {
-                introEl.style.opacity = 1 - (scrollPercent * 3.3);
-            } else {
-                introEl.style.opacity = 0;
-            }
-
-            // Scroll Sequence Phase 1: 0% -> 50%
-            // Rotate character 180 degrees, lift and dissolve blindfold
-            if (scrollPercent <= 0.5) {
-                const phaseProgress = scrollPercent * 2; // Scales to 0.0 -> 1.0
-
-                characterGroup.rotation.y = phaseProgress * Math.PI; // 180 degree turn
-                
-                // Lift blindfold upward and dissolve transparency
-                blindfold.position.y = blindfoldStartY + (phaseProgress * blindfoldHeightOffset);
-                setGroupOpacity(blindfold, Math.max(0, 1 - (phaseProgress * 2.2)));
-
-                // Doors closed
-                leftDoorPivot.rotation.y = 0;
-                rightDoorPivot.rotation.y = 0;
-
-                categoriesEl.classList.remove('active');
-                webglCanvas.style.opacity = 1;
-            } 
-            // Scroll Sequence Phase 2: 50% -> 100%
-            // Character stays rotated, double doors swing open, transition category selection UI overlay
-            else {
-                characterGroup.rotation.y = Math.PI;
-                setGroupOpacity(blindfold, 0);
-
-                const phaseProgress = (scrollPercent - 0.5) * 2; // Scales to 0.0 -> 1.0
-
-                // Rotate doors around hinge groups
-                leftDoorPivot.rotation.y = -phaseProgress * (Math.PI / 1.7);
-                rightDoorPivot.rotation.y = phaseProgress * (Math.PI / 1.7);
-
-                // Show categories when door opens significantly
-                if (scrollPercent >= 0.8) {
-                    categoriesEl.classList.add('active');
-                    webglCanvas.style.opacity = 0.9; // Keep 3D scene (open door portal) highly visible behind cards
-                } else {
-                    categoriesEl.classList.remove('active');
-                    webglCanvas.style.opacity = 1;
-                }
-            }
-        }
-
-        // Handle Window resize
-        window.addEventListener('resize', () => {
-            if (camera && renderer) {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            }
-        });
-
-
-        // Particulate/Rain Panel FX Generator logic (2D HTML Canvas)
-        let activeCanvasId = null;
-        let leftCanvas = document.getElementById('canvas-left');
-        let rightCanvas = document.getElementById('canvas-right');
-        let ctxLeft = leftCanvas.getContext('2d');
-        let ctxRight = rightCanvas.getContext('2d');
-        let particlesArray = [];
-        let rainArray = [];
-
-        function resizePanelCanvases() {
-            leftCanvas.width = leftCanvas.parentElement.offsetWidth;
-            leftCanvas.height = leftCanvas.parentElement.offsetHeight;
-            rightCanvas.width = rightCanvas.parentElement.offsetWidth;
-            rightCanvas.height = rightCanvas.parentElement.offsetHeight;
-        }
-
-        // Privilege panel: Floating warmth sparks
-        class GlowSpark {
-            constructor() {
-                this.x = Math.random() * leftCanvas.width;
-                this.y = leftCanvas.height + Math.random() * 50;
-                this.size = Math.random() * 4 + 1;
-                this.speedY = Math.random() * 1 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.5 + 0.3;
-            }
-            update() {
-                this.y -= this.speedY;
-                this.x += this.speedX;
-                if (this.y < -10) {
-                    this.y = leftCanvas.height + 20;
-                    this.x = Math.random() * leftCanvas.width;
-                }
-            }
-            draw() {
-                ctxLeft.fillStyle = `rgba(255, 174, 51, ${this.opacity})`;
-                ctxLeft.beginPath();
-                ctxLeft.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctxLeft.fill();
-            }
-        }
-
-        // Hardship panel: Slanted falling raindrops
-        class RainDrop {
-            constructor() {
-                this.x = Math.random() * rightCanvas.width;
-                this.y = Math.random() * -rightCanvas.height;
-                this.length = Math.random() * 20 + 10;
-                this.speedY = Math.random() * 8 + 6;
-                this.speedX = -1.5; // Wind slanting
-                this.opacity = Math.random() * 0.3 + 0.15;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                if (this.y > rightCanvas.height) {
-                    this.y = -30;
-                    this.x = Math.random() * rightCanvas.width;
-                }
-            }
-            draw() {
-                ctxRight.strokeStyle = `rgba(174, 214, 241, ${this.opacity})`;
-                ctxRight.lineWidth = 1;
-                ctxRight.beginPath();
-                ctxRight.moveTo(this.x, this.y);
-                ctxRight.lineTo(this.x + this.speedX, this.y + this.length);
-                ctxRight.stroke();
-            }
-        }
-
-        function initFX() {
-            particlesArray = [];
-            rainArray = [];
-            for (let i = 0; i < 40; i++) {
-                particlesArray.push(new GlowSpark());
-            }
-            for (let i = 0; i < 70; i++) {
-                rainArray.push(new RainDrop());
-            }
-        }
-
-        function drawFXLoop() {
-            if (!playerEl.classList.contains('active')) return;
-
-            // Left Panel Draw
-            ctxLeft.clearRect(0, 0, leftCanvas.width, leftCanvas.height);
-            particlesArray.forEach(p => {
-                p.update();
-                p.draw();
-            });
-
-            // Right Panel Draw
-            ctxRight.clearRect(0, 0, rightCanvas.width, rightCanvas.height);
-            rainArray.forEach(r => {
-                r.update();
-                r.draw();
-            });
-
-            requestAnimationFrame(drawFXLoop);
-        }
-
-
-        // Cinematic Story Selection & Narrative progression flow
-        let currentStory = null;
-        let narrativeIndex = 0;
-        let textTimer = null;
-        let storyProgressInterval = null;
-        const totalDuration = 20000; // 20 seconds total story timeline (5 seconds per slide)
-
-        function startCinematicStory(categoryKey) {
-            currentStory = storyData[categoryKey];
-            narrativeIndex = 0;
-            timelineFill.style.width = '0%';
-
-            // Set content data
-            bgImgLeft.style.backgroundImage = `url('${currentStory.leftImg}')`;
-            bgImgRight.style.backgroundImage = `url('${currentStory.rightImg}')`;
-
-            document.getElementById('story-img-left').src = currentStory.leftImg;
-            document.getElementById('story-img-right').src = currentStory.rightImg;
-
-            titleLeft.innerText = currentStory.leftTitle;
-            titleRight.innerText = currentStory.rightTitle;
-            descLeft.innerText = currentStory.leftDesc;
-            descRight.innerText = currentStory.rightDesc;
-
-            // Trigger player state
-            categoriesEl.classList.remove('active');
-            playerEl.classList.add('active');
-
-            // Setup canvases
-            resizePanelCanvases();
-            initFX();
-            drawFXLoop();
-
-            // Web Audio Trigger
-            initAudio();
-            if (!isMuted) {
-                startMelancholySequencer();
-            }
-
-            // Typist Narrator logic
-            runNarrativeTick();
-
-            // Progress timeline simulation
-            let elapsed = 0;
-            const step = 100; // 100ms ticks
-            
-            storyProgressInterval = setInterval(() => {
-                elapsed += step;
-                const progressPercent = (elapsed / totalDuration) * 100;
-                timelineFill.style.width = `${progressPercent}%`;
-
-                // Subtitle narrative change mid-timeline (every 5s)
-                const newIndex = Math.floor(elapsed / 5000);
-                if (newIndex !== narrativeIndex && newIndex < currentStory.narratives.length) {
-                    narrativeIndex = newIndex;
-                    runNarrativeTick();
-                }
-
-                if (elapsed >= totalDuration) {
-                    clearInterval(storyProgressInterval);
-                    finishStoryAndTransition();
-                }
-            }, step);
-        }
-
-        // Typist typewriter narration subtitle tick
-        function runNarrativeTick() {
-            hudEl.classList.add('active');
-            const targetText = currentStory.narratives[narrativeIndex];
-            hudTextEl.innerHTML = "";
-            let idx = 0;
-
-            if (textTimer) clearInterval(textTimer);
-
-            textTimer = setInterval(() => {
-                hudTextEl.innerHTML += targetText.charAt(idx);
-                idx++;
-                if (idx >= targetText.length) {
-                    clearInterval(textTimer);
-                }
-            }, 60); // Type letter speed (slowed from 40ms to 60ms)
-        }
-
-        function finishStoryAndTransition() {
-            // Smoothly hide cinematic player and open ending overlay
-            playerEl.classList.remove('active');
-            stopMelancholySequencer();
-            setTimeout(() => {
-                endingEl.classList.add('active');
-            }, 600);
-        }
-
-        // Close/Cancel button handler
-        closeStoryBtn.addEventListener('click', () => {
-            clearInterval(storyProgressInterval);
-            if (textTimer) clearInterval(textTimer);
-            playerEl.classList.remove('active');
-            categoriesEl.classList.add('active');
-        });
-
-        // Replay/Return Button handler on ending screen
-        replayBtn.addEventListener('click', () => {
-            endingEl.classList.remove('active');
-            categoriesEl.classList.add('active');
-        });
-
-        // Initial setup triggers
-        document.addEventListener('DOMContentLoaded', () => {
-            // Render 3D
-            init3D();
-            animate();
-
-            // Bind Scroll Transitions
-            window.addEventListener('scroll', handleScrollTransition);
-            handleScrollTransition(); // Init check on load
-
-            // Bind Category Card Click events
-            document.querySelectorAll('.welcome-story-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const category = card.getAttribute('data-category');
-                    if (category) {
-                        startCinematicStory(category);
-                    }
-                });
-            });
-
-            // Init Tilt
-            VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
-        });
-    </script>
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
 </body>
-
 </html>
+

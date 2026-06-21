@@ -1,5 +1,62 @@
 const { createApp } = Vue;
 
+// --- IndexedDB Configuration & Wrapper ---
+const DB_NAME = 'ImpactEcosystemDB';
+const DB_VERSION = 2;
+
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('users')) {
+                db.createObjectStore('users', { keyPath: 'email' });
+            }
+            if (!db.objectStoreNames.contains('events')) {
+                db.createObjectStore('events', { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains('blogs')) {
+                db.createObjectStore('blogs', { keyPath: 'id', autoIncrement: true });
+            }
+        };
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
+    });
+}
+
+async function getAllFromStore(storeName) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(storeName, 'readonly');
+        const store = transaction.objectStore(storeName);
+        const request = store.getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function saveToStore(storeName, item) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(storeName, 'readwrite');
+        const store = transaction.objectStore(storeName);
+        const request = store.put(item);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function deleteFromStore(storeName, key) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(storeName, 'readwrite');
+        const store = transaction.objectStore(storeName);
+        const request = store.delete(key);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+    });
+}
+
 createApp({
     data() {
         return {
@@ -26,6 +83,18 @@ createApp({
                 image: ''
             },
 
+            // Blogs states
+            blogsList: [],
+            blogForm: {
+                title: '',
+                subtitle: '',
+                image: '',
+                video: '',
+                instagramLink: ''
+            },
+            editingBlogId: null,
+            playingBlogVideoId: null,
+
             // Forms
             loginForm: {
                 email: '',
@@ -37,6 +106,12 @@ createApp({
                 password: '',
                 role: 'volunteer', // 'volunteer', 'ngo', 'company'
                 extraField: ''
+            },
+            contactForm: {
+                name: '',
+                mobile: '',
+                email: '',
+                message: ''
             },
 
             // Extras
@@ -68,29 +143,34 @@ createApp({
             usersList: []
         }
     },
-    mounted() {
+    async mounted() {
         window.addEventListener('scroll', this.handleScroll);
-        // Trigger once on load in case the page is already scrolled
         this.handleScroll();
 
-        // 1. Initialize users list and seed admin account (without any fake/demo data)
-        let users = JSON.parse(localStorage.getItem('impact_users') || '[]');
-        const demoEmails = ['volunteer@7in1.org', 'ngo@7in1.org', 'csr@7in1.org'];
-        users = users.filter(u => !demoEmails.includes(u.email.toLowerCase()));
-        
-        if (!users.some(u => u.email === 'admin@7in1.org')) {
-            users.unshift({ name: 'Admin', email: 'admin@7in1.org', password: 'adminPassword123', role: 'admin', extraField: 'Platform Owner' });
+        // Initialize DB users list and seed admin account
+        try {
+            const users = await getAllFromStore('users');
+            if (!users.some(u => u.email === 'admin@7in1.org')) {
+                await saveToStore('users', { 
+                    name: 'Admin', 
+                    email: 'admin@7in1.org', 
+                    password: 'adminPassword123', 
+                    role: 'admin', 
+                    extraField: 'Platform Owner' 
+                });
+            }
+            await this.loadUsers();
+            await this.loadEvents();
+            await this.loadBlogs();
+        } catch (err) {
+            console.error("Database initialization failed:", err);
         }
-        localStorage.setItem('impact_users', JSON.stringify(users));
-        this.loadUsers();
 
-        // 1b. Initialize events list
-        this.loadEvents();
-
-        // 2. Restore active session (logout demo accounts if currently active)
+        // Restore active session
         const session = localStorage.getItem('impact_session');
         if (session) {
             const parsedSession = JSON.parse(session);
+            const demoEmails = ['volunteer@7in1.org', 'ngo@7in1.org', 'csr@7in1.org'];
             if (demoEmails.includes(parsedSession.email.toLowerCase())) {
                 localStorage.removeItem('impact_session');
                 this.currentUser = null;
@@ -101,7 +181,7 @@ createApp({
             }
         }
 
-        // 3. Initialize Modal Instances
+        // Initialize Modals
         const authEl = document.getElementById('authModal');
         if (authEl) this.authModalInstance = new bootstrap.Modal(authEl);
         
@@ -123,7 +203,6 @@ createApp({
                 this.mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(this.searchQuery)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
             }
         },
-        // Authentication methods
         showAuth(mode) {
             this.authMode = mode;
             this.authError = '';
@@ -173,7 +252,7 @@ createApp({
             this.registerForm.role = role;
             this.registerForm.extraField = '';
         },
-        submitLogin() {
+        async submitLogin() {
             this.authError = '';
             const email = this.loginForm.email.trim();
             const password = this.loginForm.password;
@@ -183,9 +262,7 @@ createApp({
                 return;
             }
 
-            const users = JSON.parse(localStorage.getItem('impact_users') || '[]');
-            
-            // Check for admin credentials
+            const users = await getAllFromStore('users');
             const isAdminCreds = (email.toLowerCase() === 'admin' || email.toLowerCase() === 'admin@7in1.org') && 
                                  (password === 'admin' || password === 'adminPassword123');
             
@@ -193,11 +270,9 @@ createApp({
             if (isAdminCreds) {
                 foundUser = users.find(u => u.role === 'admin');
                 if (!foundUser) {
-                    // Seed if missing
                     foundUser = { name: 'Admin', email: 'admin@7in1.org', password: 'adminPassword123', role: 'admin', extraField: 'Platform Owner' };
-                    users.unshift(foundUser);
-                    localStorage.setItem('impact_users', JSON.stringify(users));
-                    this.loadUsers();
+                    await saveToStore('users', foundUser);
+                    await this.loadUsers();
                 }
             } else {
                 foundUser = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
@@ -214,11 +289,9 @@ createApp({
                 
                 this.triggerToast(`Welcome back, ${foundUser.name}!`, 'fa-circle-check');
                 
-                // Clear form
                 this.loginForm.email = '';
                 this.loginForm.password = '';
 
-                // If admin, open admin dashboard automatically
                 if (foundUser.role === 'admin') {
                     setTimeout(() => {
                         this.showAdminDashboard();
@@ -228,7 +301,7 @@ createApp({
                 this.authError = 'Invalid email or password.';
             }
         },
-        submitRegister() {
+        async submitRegister() {
             this.authError = '';
             const name = this.registerForm.name.trim();
             const email = this.registerForm.email.trim();
@@ -246,19 +319,16 @@ createApp({
                 return;
             }
 
-            const users = JSON.parse(localStorage.getItem('impact_users') || '[]');
+            const users = await getAllFromStore('users');
             if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
                 this.authError = 'This email address is already registered.';
                 return;
             }
 
             const newUser = { name, email, password, role, extraField };
-            users.push(newUser);
+            await saveToStore('users', newUser);
+            await this.loadUsers();
             
-            localStorage.setItem('impact_users', JSON.stringify(users));
-            this.loadUsers();
-            
-            // Auto login
             this.currentUser = newUser;
             this.isLoggedIn = true;
             localStorage.setItem('impact_session', JSON.stringify(newUser));
@@ -269,7 +339,6 @@ createApp({
 
             this.triggerToast(`Successfully registered as a ${role}!`, 'fa-user-plus');
 
-            // Reset form
             this.registerForm = {
                 name: '',
                 email: '',
@@ -292,8 +361,8 @@ createApp({
             
             this.triggerToast('Logged out successfully.', 'fa-arrow-right-from-bracket');
         },
-        loadUsers() {
-            this.usersList = JSON.parse(localStorage.getItem('impact_users') || '[]');
+        async loadUsers() {
+            this.usersList = await getAllFromStore('users');
         },
         getAdminStats() {
             const volunteers = this.usersList.filter(u => u.role === 'volunteer').length;
@@ -317,12 +386,12 @@ createApp({
             this.editingUserEmail = null;
             this.editingUserData = null;
         },
-        saveUserEdit() {
+        async saveUserEdit() {
             if (!this.editingUserData.name || !this.editingUserData.email || !this.editingUserData.extraField) {
                 this.triggerToast('Please fill in all fields.', 'fa-circle-xmark');
                 return;
             }
-            let users = JSON.parse(localStorage.getItem('impact_users') || '[]');
+            const users = await getAllFromStore('users');
             const index = users.findIndex(u => u.email.toLowerCase() === this.editingUserEmail.toLowerCase());
             if (index !== -1) {
                 if (this.editingUserData.email.toLowerCase() !== this.editingUserEmail.toLowerCase()) {
@@ -332,30 +401,24 @@ createApp({
                         return;
                     }
                 }
-                users[index] = { ...users[index], ...this.editingUserData };
-                localStorage.setItem('impact_users', JSON.stringify(users));
+                await saveToStore('users', this.editingUserData);
                 
                 if (this.currentUser && this.currentUser.email.toLowerCase() === this.editingUserEmail.toLowerCase()) {
-                    this.currentUser = users[index];
-                    localStorage.setItem('impact_session', JSON.stringify(users[index]));
+                    this.currentUser = this.editingUserData;
+                    localStorage.setItem('impact_session', JSON.stringify(this.editingUserData));
                 }
                 
                 this.triggerToast('User details updated successfully!', 'fa-circle-check');
                 this.editingUserEmail = null;
                 this.editingUserData = null;
-                this.loadUsers();
+                await this.loadUsers();
             }
         },
-        deleteUser(user) {
+        async deleteUser(user) {
             if (confirm(`Are you sure you want to delete ${user.name}?`)) {
-                let users = JSON.parse(localStorage.getItem('impact_users') || '[]');
-                const index = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
-                if (index !== -1) {
-                    users.splice(index, 1);
-                    localStorage.setItem('impact_users', JSON.stringify(users));
-                    this.triggerToast('User deleted successfully.', 'fa-trash-can');
-                    this.loadUsers();
-                }
+                await deleteFromStore('users', user.email);
+                this.triggerToast('User deleted successfully.', 'fa-trash-can');
+                await this.loadUsers();
             }
         },
         downloadRegisteredUsersExcel() {
@@ -391,8 +454,8 @@ createApp({
                 this.triggerToast('Excel sheet downloaded!', 'fa-file-excel');
             }
         },
-        loadEvents() {
-            this.eventsList = JSON.parse(localStorage.getItem('impact_events') || '[]');
+        async loadEvents() {
+            this.eventsList = await getAllFromStore('events');
         },
         handleImageUpload(event) {
             const file = event.target.files[0];
@@ -404,7 +467,7 @@ createApp({
                 reader.readAsDataURL(file);
             }
         },
-        submitCreateEvent() {
+        async submitCreateEvent() {
             if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
                 this.triggerToast('Admin authorization required.', 'fa-lock');
                 return;
@@ -422,29 +485,23 @@ createApp({
                 description: description.trim(),
                 image: image || ''
             };
-            let events = JSON.parse(localStorage.getItem('impact_events') || '[]');
-            events.push(newEvent);
-            localStorage.setItem('impact_events', JSON.stringify(events));
-            this.loadEvents();
+            await saveToStore('events', newEvent);
+            await this.loadEvents();
             
-            // Clear form
             this.eventForm = { title: '', date: '', location: '', description: '', image: '' };
-            // Clear file inputs
             const fileInputs = document.querySelectorAll('input[type="file"]');
             fileInputs.forEach(input => input.value = '');
             
             this.triggerToast('New Event created successfully!', 'fa-calendar-plus');
         },
-        deleteEvent(eventId) {
+        async deleteEvent(eventId) {
             if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
                 this.triggerToast('Admin authorization required.', 'fa-lock');
                 return;
             }
             if (confirm('Are you sure you want to delete this event?')) {
-                let events = JSON.parse(localStorage.getItem('impact_events') || '[]');
-                events = events.filter(e => e.id !== eventId);
-                localStorage.setItem('impact_events', JSON.stringify(events));
-                this.loadEvents();
+                await deleteFromStore('events', eventId);
+                await this.loadEvents();
                 this.triggerToast('Event deleted successfully.', 'fa-trash-can');
             }
         },
@@ -474,7 +531,7 @@ createApp({
                         { title: 'Sabarmati Cleanliness Drive Event', desc: 'Scheduled: 22nd June 2026', status: 'Upcoming' }
                     ]
                 };
-            } else { // company
+            } else {
                 return {
                     stat1: { val: '₹4.5L', label: 'CSR Funds Utilized' },
                     stat2: { val: '2', label: 'NGOs Sponsored' },
@@ -486,7 +543,126 @@ createApp({
                     ]
                 };
             }
+        },
+        submitContactForm() {
+            const { name, mobile, email, message } = this.contactForm;
+            if (!name || !mobile || !email || !message) {
+                this.triggerToast('Please fill in all fields.', 'fa-circle-xmark');
+                return;
+            }
+            const whatsappNumber = '910000000000';
+            const formattedText = `Name: ${name}\nMobile: ${mobile}\nEmail: ${email}\nMessage: ${message}`;
+            const encodedText = encodeURIComponent(formattedText);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedText}`;
+            window.open(whatsappUrl, '_blank');
+
+            this.contactForm = {
+                name: '',
+                mobile: '',
+                email: '',
+                message: ''
+            };
+            this.triggerToast('Redirecting to WhatsApp...', 'fa-circle-check');
+        },
+        async loadBlogs() {
+            this.blogsList = await getAllFromStore('blogs');
+        },
+        handleBlogImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.blogForm.image = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        },
+        handleBlogVideoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.blogForm.video = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        },
+        async submitCreateBlog() {
+            if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
+                this.triggerToast('Admin authorization required.', 'fa-lock');
+                return;
+            }
+            const { title, subtitle, image, video, instagramLink } = this.blogForm;
+            if (!title.trim() || !subtitle.trim() || !instagramLink.trim()) {
+                this.triggerToast('Please fill in Title, Subtitle, and Instagram link.', 'fa-circle-xmark');
+                return;
+            }
+
+            try {
+                let newBlogData;
+                if (this.editingBlogId) {
+                    newBlogData = {
+                        id: this.editingBlogId,
+                        title: title.trim(),
+                        subtitle: subtitle.trim(),
+                        image: image || '',
+                        video: video || '',
+                        instagramLink: instagramLink.trim()
+                    };
+                } else {
+                    newBlogData = {
+                        title: title.trim(),
+                        subtitle: subtitle.trim(),
+                        image: image || '',
+                        video: video || '',
+                        instagramLink: instagramLink.trim()
+                    };
+                }
+
+                await saveToStore('blogs', newBlogData);
+                await this.loadBlogs();
+                this.triggerToast(this.editingBlogId ? 'Blog updated successfully!' : 'Blog published successfully!', 'fa-circle-check');
+                this.editingBlogId = null;
+            } catch (error) {
+                console.error("Failed to save blog:", error);
+                this.triggerToast('Database storage error!', 'fa-circle-xmark');
+                return;
+            }
+
+            this.blogForm = { title: '', subtitle: '', image: '', video: '', instagramLink: '' };
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => input.value = '');
+        },
+        editBlog(blog) {
+            this.editingBlogId = blog.id;
+            this.blogForm = {
+                title: blog.title,
+                subtitle: blog.subtitle,
+                image: blog.image,
+                video: blog.video,
+                instagramLink: blog.instagramLink
+            };
+        },
+        cancelBlogEdit() {
+            this.editingBlogId = null;
+            this.blogForm = { title: '', subtitle: '', image: '', video: '', instagramLink: '' };
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => input.value = '');
+        },
+        async deleteBlog(blogId) {
+            if (!this.isLoggedIn || !this.currentUser || this.currentUser.role !== 'admin') {
+                this.triggerToast('Admin authorization required.', 'fa-lock');
+                return;
+            }
+            if (confirm('Are you sure you want to delete this blog permanently?')) {
+                await deleteFromStore('blogs', blogId);
+                await this.loadBlogs();
+                this.triggerToast('Blog deleted permanently.', 'fa-trash-can');
+                
+                if (this.editingBlogId === blogId) {
+                    this.cancelBlogEdit();
+                }
+            }
         }
     }
 }).mount('#app');
-

@@ -33,7 +33,7 @@
         <!-- Navigation Bar -->
         <nav class="navbar navbar-expand-lg fixed-top custom-nav" :class="{'scrolled': isScrolled}">
             <div class="container">
-                <a class="navbar-brand text-gradient" href="home.html">
+                <a class="navbar-brand text-gradient" href="index.html">
                     <i class="fa-solid fa-globe"></i> 7in1 Impact Ecosystem
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -42,11 +42,12 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link nav-hover" href="home.html#featured">Featured</a></li>
-                        <li class="nav-item"><a class="nav-link nav-hover" href="home.html#marketplace">MarketPlace</a>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#marketplace">MarketPlace</a>
                         </li>
-                        <li class="nav-item"><a class="nav-link nav-hover" href="home.html#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="index.html#services">Services</a></li>
                         <li class="nav-item"><a class="nav-link nav-hover" href="events.html">Events</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-hover" href="blog.html" target="_blank">Blog</a>
                         </li>
 
                         <li class="nav-item dropdown">
@@ -549,6 +550,9 @@
                             <div class="auth-tab-btn" :class="{ active: adminTab === 'events' }" @click="adminTab = 'events'">
                                 <i class="fa-solid fa-calendar-days me-2"></i> Event Management
                             </div>
+                            <div class="auth-tab-btn" :class="{ active: adminTab === 'blogs' }" @click="adminTab = 'blogs'">
+                                <i class="fa-solid fa-book-open me-2"></i> Blog Management
+                            </div>
                         </div>
 
                         <!-- USER MANAGEMENT TAB -->
@@ -741,6 +745,99 @@
                                                     </tr>
                                                     <tr v-if="eventsList.length === 0">
                                                         <td colspan="3" class="text-center text-muted py-4">No events scheduled.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BLOG MANAGEMENT TAB -->
+                        <div v-if="adminTab === 'blogs'">
+                            <div class="row g-4">
+                                <!-- Create/Edit Blog Form -->
+                                <div class="col-lg-5">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-file-pen text-primary me-2"></i> {{ editingBlogId ? 'Edit Blog' : 'Create New Blog' }}
+                                        </h5>
+                                        <form @submit.prevent="submitCreateBlog">
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Blog Title</label>
+                                                <input type="text" v-model="blogForm.title" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. Empowering Lives through Art" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Subtitle / Summary</label>
+                                                <input type="text" v-model="blogForm.subtitle" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="Brief summary of the story..." required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Blog Image (Banner)</label>
+                                                <input type="file" @change="handleBlogImageUpload" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" accept="image/*">
+                                                <div v-if="blogForm.image" class="mt-2 text-center">
+                                                    <img :src="blogForm.image" alt="Preview" class="img-thumbnail rounded-3" style="max-height: 100px;">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label text-dark fw-semibold">Video Upload (MP4)</label>
+                                                <input type="file" @change="handleBlogVideoUpload" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" accept="video/mp4">
+                                                <div v-if="blogForm.video" class="mt-2 text-center">
+                                                    <video :src="blogForm.video" controls class="img-thumbnail rounded-3" style="max-height: 100px; max-width: 100%;"></video>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="form-label text-dark fw-semibold">Instagram Link</label>
+                                                <input type="url" v-model="blogForm.instagramLink" class="form-control form-control-sm rounded-3 py-2 px-3 border border-secondary-subtle" placeholder="e.g. https://instagram.com/p/..." required>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-glow flex-grow-1 rounded-pill py-2.5 fw-bold">
+                                                    {{ editingBlogId ? 'Save Changes' : 'Publish Blog' }} <i class="fa-solid fa-upload ms-2"></i>
+                                                </button>
+                                                <button v-if="editingBlogId" type="button" @click="cancelBlogEdit" class="btn btn-secondary rounded-pill px-4 py-2.5 fw-bold">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Current Blogs Table -->
+                                <div class="col-lg-7">
+                                    <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 98, 230, 0.1) !important;">
+                                        <h5 class="fw-bold text-dark mb-4">
+                                            <i class="fa-solid fa-list text-success me-2"></i> Published Blogs List
+                                        </h5>
+                                        <div class="table-responsive">
+                                            <table class="table admin-table align-middle">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Blog Details</th>
+                                                        <th>Instagram Link</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr v-for="blog in blogsList" :key="blog.id">
+                                                        <td>
+                                                            <strong>{{ blog.title }}</strong>
+                                                            <div class="text-muted small text-truncate" style="max-width: 200px;">{{ blog.subtitle }}</div>
+                                                        </td>
+                                                        <td>
+                                                            <a :href="blog.instagramLink" target="_blank" class="text-truncate d-inline-block small" style="max-width: 150px;">{{ blog.instagramLink }}</a>
+                                                        </td>
+                                                        <td>
+                                                            <div class="admin-table-actions">
+                                                                <button class="btn btn-outline-primary btn-sm" @click="editBlog(blog)">
+                                                                    <i class="fa-solid fa-pen"></i> Edit
+                                                                </button>
+                                                                <button class="btn btn-outline-danger btn-sm" @click="deleteBlog(blog.id)">
+                                                                    <i class="fa-solid fa-trash"></i> Delete
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr v-if="blogsList.length === 0">
+                                                        <td colspan="3" class="text-center text-muted py-4">No blogs published.</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
